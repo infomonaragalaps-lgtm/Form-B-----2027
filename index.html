@@ -1,207 +1,17 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Form B - ග්‍රාමීය සංවර්ධන සමීක්ෂණය - 2027</title>
-<!-- Bootstrap 5 CSS & Icons -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form B - ග්‍රාමීය සංවර්ධන සමීක්ෂණය - 2027</title>
 
-<style>
-  body {
-    font-family: 'Noto Sans Sinhala', sans-serif;
-    background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef3c7 100%);
-    min-height: 100vh;
-    color: #1e293b;
-    padding: 14px 10px 40px 10px;
-  }
-  .main-wrapper {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-  .hero-header {
-    background: linear-gradient(135deg, #065f46 0%, #0d9488 55%, #0284c7 100%);
-    color: #ffffff;
-    border-radius: 16px;
-    padding: 24px 18px;
-    text-align: center;
-    box-shadow: 0 10px 25px rgba(6, 95, 70, 0.22);
-    margin-bottom: 20px;
-  }
-  .hero-header h1 {
-    font-size: 1.55rem;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .hero-sub {
-    font-size: 0.95rem;
-    opacity: 0.92;
-    margin-bottom: 14px;
-  }
-  .counter-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    color: #ffffff;
-    padding: 8px 18px;
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-  .counter-pill .badge-num {
-    background: #facc15;
-    color: #1e293b;
-    padding: 2px 10px;
-    border-radius: 20px;
-    font-weight: 800;
-  }
+  <!-- Bootstrap 5 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
 
-  /* Section Cards */
-  .section-card {
-    border: none;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
-    margin-bottom: 20px;
-    overflow: hidden;
-    background: #ffffff;
-  }
-  .sec-header-1 {
-    background: linear-gradient(90deg, #059669, #10b981);
-    color: #fff;
-    padding: 12px 16px;
-    font-weight: 700;
-    font-size: 1.02rem;
-  }
-  .sec-header-2 {
-    background: linear-gradient(90deg, #0284c7, #06b6d4);
-    color: #fff;
-    padding: 12px 16px;
-    font-weight: 700;
-    font-size: 1.02rem;
-  }
-  .sec-header-3 {
-    background: linear-gradient(90deg, #7c3aed, #db2777);
-    color: #fff;
-    padding: 12px 16px;
-    font-weight: 700;
-    font-size: 1.02rem;
-  }
-
-  .form-label {
-    font-weight: 600;
-    color: #1e293b;
-    margin-top: 12px;
-    margin-bottom: 5px;
-    font-size: 0.95rem;
-  }
-  .form-control, .form-select {
-    border-radius: 8px;
-    border: 1.5px solid #cbd5e1;
-    padding: 10px 12px;
-    font-size: 16px;
-  }
-  .form-control:focus, .form-select:focus {
-    border-color: #0d9488;
-    box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.18);
-  }
-
-  /* Checkbox Cards */
-  .cb-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 6px;
-  }
-  .cb-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    background: #f8fafc;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 8px 10px;
-    cursor: pointer;
-    font-size: 0.92rem;
-    transition: all 0.15s ease;
-    margin: 0;
-  }
-  .cb-card:hover {
-    background: #f0fdfa;
-    border-color: #14b8a6;
-  }
-  .cb-card input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    min-width: 18px;
-    margin-top: 2px;
-    accent-color: #0d9488;
-  }
-
-  /* Dynamic Sub Boxes */
-  .dynamic-box-blue {
-    background: #f0f9ff;
-    border: 1.5px dashed #38bdf8;
-    border-radius: 10px;
-    padding: 14px;
-    margin-top: 12px;
-  }
-  .dynamic-box-amber {
-    background: #fffbeb;
-    border: 1.5px dashed #f59e0b;
-    border-radius: 10px;
-    padding: 14px;
-    margin-top: 12px;
-  }
-  .dynamic-box-purple {
-    background: #faf5ff;
-    border: 1.5px solid #d8b4fe;
-    border-radius: 10px;
-    padding: 14px;
-    margin-top: 10px;
-  }
-
-  /* Attractive Submit Button */
-  .btn-submit-gradient {
-    background: linear-gradient(135deg, #059669 0%, #0284c7 50%, #7c3aed 100%);
-    background-size: 200% auto;
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    padding: 15px 22px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    width: 100%;
-    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
-    transition: 0.3s ease;
-  }
-  .btn-submit-gradient:hover {
-    background-position: right center;
-    color: #ffffff;
-    transform: translateY(-1px);
-  }
-  .btn-submit-gradient:disabled {
-    opacity: 0.75;
-    transform: none;
-  }
-
-  .saved-banner {
-    background: linear-gradient(90deg, #d1fae5, #ecfdf5);
-    border: 1.5px solid #10b981;
-    border-radius: 10px;
-    padding: 12px 14px;
-    color: #065f46;
-  }
-
-  @media (max-width: 600px) {
-    .hero-header h1 { font-size: 1.3rem; }
-    .cb-grid { grid-template-columns: 1fr; }
-  }
-</style>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -229,7 +39,7 @@
       <div id="profileDisplay" class="saved-banner mb-2" style="display:none;">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
           <div><i class="bi bi-check-circle-fill me-1"></i><strong>සුරකින ලද ගම/වසම:</strong> <span id="dispSummary"></span></div>
-          <button type="button" class="btn btn-sm btn-outline-success fw-bold" onclick="editProfile()">
+          <button type="button" class="btn btn-sm btn-outline-success fw-bold" id="editProfileBtn">
             <i class="bi bi-pencil-square me-1"></i>වෙනස් කරන්න
           </button>
         </div>
@@ -295,14 +105,14 @@
         <label class="form-label">7. නිලධාරියාගේ / ප්‍රජා නායකයාගේ නම සහ දුරකථන අංකය *</label>
         <input type="text" class="form-control" id="officerInfo" placeholder="උදා: කේ. පෙරේරා - 0771234567" required>
 
-        <button type="button" class="btn btn-success mt-3 fw-bold" onclick="saveProfileLocal()">
+        <button type="button" class="btn btn-success mt-3 fw-bold" id="saveProfileBtn">
           <i class="bi bi-save2 me-1"></i>1–7 තොරතුරු මෙම දුරකථනයේ සුරකින්න (Save)
         </button>
       </div>
     </div>
   </div>
 
-  <form id="surveyForm" onsubmit="submitForm(event)">
+  <form id="surveyForm">
     <!-- SECTION 02 -->
     <div class="section-card">
       <div class="sec-header-2">
@@ -321,31 +131,31 @@
         <label class="form-label">9. අලුත්වැඩියා කළ යුතු හෝ අලුතින් ඉදිකළ යුතු ඉදිකිරීම් තෝරන්න:</label>
         <div class="cb-grid" id="structGroup">
           <label class="cb-card">
-            <input type="checkbox" value="1. සපත්තු පාලම්" data-detail-label="සපත්තු පාලම් කීයද / දිග කොපමණද?" data-placeholder="උදා: සපත්තු පාලම් 2 (දිග මීටර් 15)" onchange="updateQ9DynamicFields()">
+            <input type="checkbox" value="1. සපත්තු පාලම්" data-detail-label="සපත්තු පාලම් කීයද / දිග කොපමණද?" data-placeholder="උදා: සපත්තු පාලම් 2 (දිග මීටර් 15)">
             <span>1. සපත්තු පාලම්</span>
           </label>
           <label class="cb-card">
-            <input type="checkbox" value="2. බෝක්කු" data-detail-label="බෝක්කු කීයද?" data-placeholder="උදා: බෝක්කු 3ක්" onchange="updateQ9DynamicFields()">
+            <input type="checkbox" value="2. බෝක්කු" data-detail-label="බෝක්කු කීයද?" data-placeholder="උදා: බෝක්කු 3ක්">
             <span>2. බෝක්කු</span>
           </label>
           <label class="cb-card">
-            <input type="checkbox" value="3. කල්වට් බෝක්කු" data-detail-label="කල්වට් බෝක්කු කීයද?" data-placeholder="උදා: කල්වට් බෝක්කු 2ක්" onchange="updateQ9DynamicFields()">
+            <input type="checkbox" value="3. කල්වට් බෝක්කු" data-detail-label="කල්වට් බෝක්කු කීයද?" data-placeholder="උදා: කල්වට් බෝක්කු 2ක්">
             <span>3. කල්වට් බෝක්කු</span>
           </label>
           <label class="cb-card">
-            <input type="checkbox" value="4. පාලම්" data-detail-label="පාලම් කීයද / දිග කොපමණද?" data-placeholder="උදා: පාලම් 1 (දිග මීටර් 20)" onchange="updateQ9DynamicFields()">
+            <input type="checkbox" value="4. පාලම්" data-detail-label="පාලම් කීයද / දිග කොපමණද?" data-placeholder="උදා: පාලම් 1 (දිග මීටර් 20)">
             <span>4. පාලම්</span>
           </label>
           <label class="cb-card">
-            <input type="checkbox" value="5. පැති බැමි / කාණු පද්ධති" data-detail-label="පැති බැමි / කාණු පද්ධති කොච්චර දිගද?" data-placeholder="උදා: දිග මීටර් 150ක්" onchange="updateQ9DynamicFields()">
+            <input type="checkbox" value="5. පැති බැමි / කාණු පද්ධති" data-detail-label="පැති බැමි / කාණු පද්ධති කොච්චර දිගද?" data-placeholder="උදා: දිග මීටර් 150ක්">
             <span>5. පැති බැමි / කාණු පද්ධති</span>
           </label>
           <label class="cb-card">
-            <input type="checkbox" value="6. ඒදඬු" data-detail-label="ඒදඬු කීයද / දිග කොපමණද?" data-placeholder="උදා: ඒදඬු 2ක් (දිග මීටර් 12)" onchange="updateQ9DynamicFields()">
+            <input type="checkbox" value="6. ඒදඬු" data-detail-label="ඒදඬු කීයද / දිග කොපමණද?" data-placeholder="උදා: ඒදඬු 2ක් (දිග මීටර් 12)">
             <span>6. ඒදඬු</span>
           </label>
           <label class="cb-card">
-            <input type="checkbox" value="7. මාර්ග කාපට් / කොන්ක්‍රීට් කිරීම" data-detail-label="මාර්ගය කොච්චර දිගද? (මීටර් / කි.මී.)" data-placeholder="උදා: දිග මීටර් 500 / කි.මී. 1.2" onchange="updateQ9DynamicFields()">
+            <input type="checkbox" value="7. මාර්ග කාපට් / කොන්ක්‍රීට් කිරීම" data-detail-label="මාර්ගය කොච්චර දිගද? (මීටර් / කි.මී.)" data-placeholder="උදා: දිග මීටර් 500 / කි.මී. 1.2">
             <span>7. මාර්ග කොන්ක්‍රීට්/කාපට්</span>
           </label>
         </div>
@@ -385,7 +195,7 @@
         </div>
 
         <label class="form-label">10(ආ). පානීය ජලය නොමැති පවුල් සංඛ්‍යාව *</label>
-        <input type="number" class="form-control" id="noWaterFamilies" min="0" placeholder="පානීය ජලය නොමැති පවුල් ගණන (නැතිනම් 0 යොදන්න)" oninput="toggleNoWaterList()" required>
+        <input type="number" class="form-control" id="noWaterFamilies" min="0" placeholder="පානීය ජලය නොමැති පවුල් ගණන (නැතිනම් 0 යොදන්න)" required>
 
         <div id="noWaterPeopleBox" class="dynamic-box-amber" style="display:none;">
           <label class="form-label mt-0 text-dark">
@@ -396,7 +206,7 @@
 
         <!-- Question 11 -->
         <label class="form-label">11. ගම තුළ වැව් / අමුණු තිබේද?</label>
-        <select class="form-select" id="hasTanks" onchange="toggleTankDetails()">
+        <select class="form-select" id="hasTanks">
           <option value="නැත">නැත</option>
           <option value="තිබේ">තිබේ</option>
         </select>
@@ -408,7 +218,7 @@
 
         <!-- Question 12 -->
         <label class="form-label">12(අ). විදුලිය නොමැති නිවාස තිබේද?</label>
-        <select class="form-select" id="hasNoElectricity" onchange="toggleElectricityList()">
+        <select class="form-select" id="hasNoElectricity">
           <option value="නැත (සියලු නිවාස වලට විදුලිය ඇත)">නැත (සියලු නිවාස වලට විදුලිය ඇත)</option>
           <option value="විදුලිය නොමැති නිවාස ඇත">විදුලිය නොමැති නිවාස ඇත</option>
         </select>
@@ -471,11 +281,11 @@
         <label class="form-label">18. විශේෂ සටහන් / අමතර යෝජනා</label>
         <textarea class="form-control" id="notes" rows="2"></textarea>
 
-        <!-- Question 19 (New) -->
+        <!-- Question 19 -->
         <label class="form-label">19. අනතුරු සහිත ස්ථාන, පාරවල් හෝ වෙනත්</label>
         <textarea class="form-control" id="dangerousPlaces" rows="2" placeholder="අනතුරුදායක වංගු, කැඩුණු පාලම්, ළිං හෝ වෙනත් අනතුරු සහිත ස්ථාන සඳහන් කරන්න"></textarea>
 
-        <!-- Question 20 (New) -->
+        <!-- Question 20 -->
         <label class="form-label">20. ඉඩම් හඳුනා ගැනීම (හඳුනාගත් ප්‍රමාණය අක්කර / පර්චස් / හෙක්ටයාර වලින් සඳහන් කරන්න):</label>
         <div class="dynamic-box-purple">
           <div class="mb-2">
@@ -498,222 +308,7 @@
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  const WEB_APP_EXEC_URL = 'https://script.google.com/macros/s/AKfycbxy5pceCvwy7r6xInrBjOUYkVZFaqYQxuQuXYaBgXrHoRQ0_bxQx1__Zf9zI0a5AUgM/exec';
-  const profileKeys = ['district', 'dsDivision', 'gnDivision', 'village', 'totalFamilies', 'totalPopulation', 'officerInfo'];
-
-  window.onload = function() {
-    document.getElementById('district').value = 'Monaragala';
-    document.getElementById('dsDivision').value = 'Monaragala';
-
-    const saved = localStorage.getItem('villageProfile2027');
-    if (saved) {
-      const p = JSON.parse(saved);
-      profileKeys.forEach(k => {
-        if (p[k]) {
-          document.getElementById(k).value = p[k];
-        }
-      });
-      if (!document.getElementById('district').value) document.getElementById('district').value = 'Monaragala';
-      if (!document.getElementById('dsDivision').value) document.getElementById('dsDivision').value = 'Monaragala';
-      showSavedBanner(p);
-    }
-
-    loadRecordCount();
-  };
-
-  function showCustomAlert(message, type = 'success') {
-    const icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
-    const bgClass = type === 'success' ? 'alert-success border-success' : 'alert-danger border-danger';
-    const alertHTML = `
-      <div class="alert ${bgClass} border-2 shadow-sm alert-dismissible fade show fw-bold" role="alert">
-        <i class="bi ${icon} me-2 fs-5"></i>${message}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      </div>
-    `;
-    document.getElementById('alertContainer').innerHTML = alertHTML;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function loadRecordCount() {
-    fetch(WEB_APP_EXEC_URL)
-      .then(response => response.json())
-      .then(data => {
-        if (data.status === 'success') {
-          document.getElementById('totalCount').innerText = data.count;
-        } else {
-          document.getElementById('totalCount').innerText = '0';
-        }
-      })
-      .catch(err => {
-        console.error('Count error:', err);
-        document.getElementById('totalCount').innerText = '-';
-      });
-  }
-
-  function saveProfileLocal() {
-    const p = {};
-    profileKeys.forEach(k => { p[k] = document.getElementById(k).value.trim(); });
-    if (!p.district) p.district = 'Monaragala';
-    if (!p.dsDivision) p.dsDivision = 'Monaragala';
-
-    if (!p.district || !p.gnDivision || !p.village || !p.officerInfo) {
-      showCustomAlert('කරුණාකර 1, 3, 4 සහ 7 අත්‍යවශ්‍ය තොරතුරු ඇතුළත් කරන්න.', 'danger');
-      return false;
-    }
-    localStorage.setItem('villageProfile2027', JSON.stringify(p));
-    showSavedBanner(p);
-    return true;
-  }
-
-  function showSavedBanner(p) {
-    document.getElementById('profileFields').style.display = 'none';
-    document.getElementById('profileDisplay').style.display = 'block';
-    document.getElementById('dispSummary').innerText = p.village + ' (' + p.gnDivision + ') - ' + p.officerInfo;
-  }
-
-  function editProfile() {
-    document.getElementById('profileFields').style.display = 'block';
-    document.getElementById('profileDisplay').style.display = 'none';
-  }
-
-  // Dynamic Q9 inputs based on selected checkboxes
-  function updateQ9DynamicFields() {
-    const checkboxes = document.querySelectorAll('#structGroup input:checked');
-    const q9Details = document.getElementById('q9Details');
-    const container = document.getElementById('q9DynamicInputs');
-
-    if (checkboxes.length === 0) {
-      q9Details.style.display = 'none';
-      container.innerHTML = '';
-      return;
-    }
-
-    // Preserve already typed values
-    const existingVals = {};
-    container.querySelectorAll('input').forEach(inp => {
-      existingVals[inp.dataset.structName] = inp.value;
-    });
-
-    q9Details.style.display = 'block';
-    container.innerHTML = '';
-
-    checkboxes.forEach(cb => {
-      const structName = cb.value;
-      const labelText = cb.dataset.detailLabel;
-      const placeholderText = cb.dataset.placeholder;
-      const savedVal = existingVals[structName] || '';
-
-      const div = document.createElement('div');
-      div.className = 'mb-2';
-      div.innerHTML = `
-        <label class="form-label mt-1 text-dark">${structName} — ${labelText}</label>
-        <input type="text" class="form-control q9-dynamic-input" data-struct-name="${structName}" value="${savedVal}" placeholder="${placeholderText}">
-      `;
-      container.appendChild(div);
-    });
-  }
-
-  function getQ9MeasurementsSummary() {
-    const inputs = document.querySelectorAll('.q9-dynamic-input');
-    const parts = [];
-    inputs.forEach(inp => {
-      if (inp.value.trim() !== '') {
-        parts.push(inp.dataset.structName + ': ' + inp.value.trim());
-      }
-    });
-    return parts.join(' | ');
-  }
-
-  // Dynamic Q10 No-Water List
-  function toggleNoWaterList() {
-    const count = parseInt(document.getElementById('noWaterFamilies').value, 10);
-    const box = document.getElementById('noWaterPeopleBox');
-    box.style.display = (!isNaN(count) && count > 0) ? 'block' : 'none';
-  }
-
-  // Dynamic Q11 Tanks
-  function toggleTankDetails() {
-    const val = document.getElementById('hasTanks').value;
-    document.getElementById('tankDetailsBox').style.display = (val === 'තිබේ') ? 'block' : 'none';
-  }
-
-  // Dynamic Q12 Electricity List
-  function toggleElectricityList() {
-    const val = document.getElementById('hasNoElectricity').value;
-    document.getElementById('noElectricityPeopleBox').style.display = (val === 'විදුලිය නොමැති නිවාස ඇත') ? 'block' : 'none';
-  }
-
-  function getCheckedValues(groupId) {
-    return Array.from(document.querySelectorAll('#' + groupId + ' input:checked')).map(cb => cb.value).join(', ');
-  }
-
-  function submitForm(e) {
-    e.preventDefault();
-    if (!saveProfileLocal()) return;
-
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>යොමු කරමින් පවතී...';
-
-    const payload = {
-      district: document.getElementById('district').value,
-      dsDivision: document.getElementById('dsDivision').value,
-      gnDivision: document.getElementById('gnDivision').value,
-      village: document.getElementById('village').value,
-      totalFamilies: document.getElementById('totalFamilies').value,
-      totalPopulation: document.getElementById('totalPopulation').value,
-      officerInfo: document.getElementById('officerInfo').value,
-      roadCondition: document.getElementById('roadCondition').value,
-      structureTypes: getCheckedValues('structGroup'),
-      structureMeasurements: getQ9MeasurementsSummary(),
-      roadName: document.getElementById('roadName').value,
-      roadFamilies: document.getElementById('roadFamilies').value,
-      estimatedCost: document.getElementById('estimatedCost').value,
-      waterSources: getCheckedValues('waterGroup'),
-      noWaterFamilies: document.getElementById('noWaterFamilies').value,
-      noWaterPeopleList: document.getElementById('noWaterPeopleList').value,
-      hasTanks: document.getElementById('hasTanks').value,
-      irrigationNeeds: document.getElementById('irrigationNeeds').value,
-      hasNoElectricity: document.getElementById('hasNoElectricity').value,
-      noElectricityPeopleList: document.getElementById('noElectricityPeopleList').value,
-      electricityNeeds: document.getElementById('electricityNeeds').value,
-      signalStatus: document.getElementById('signalStatus').value,
-      existingFacilities: getCheckedValues('facilityGroup'),
-      missingFacilities: document.getElementById('missingFacilities').value,
-      disasters: getCheckedValues('disasterGroup'),
-      priorities: document.getElementById('priorities').value,
-      notes: document.getElementById('notes').value,
-      dangerousPlaces: document.getElementById('dangerousPlaces').value,
-      govUncultivatedLand: document.getElementById('govUncultivatedLand').value,
-      privateUncultivatedLand: document.getElementById('privateUncultivatedLand').value
-    };
-
-    fetch(WEB_APP_EXEC_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    })
-    .then(function() {
-      showCustomAlert('තොරතුරු සාර්ථකව ඇතුළත් විය!', 'success');
-      document.getElementById('surveyForm').reset();
-      document.getElementById('q9Details').style.display = 'none';
-      document.getElementById('q9DynamicInputs').innerHTML = '';
-      document.getElementById('noWaterPeopleBox').style.display = 'none';
-      document.getElementById('tankDetailsBox').style.display = 'none';
-      document.getElementById('noElectricityPeopleBox').style.display = 'none';
-
-      btn.disabled = false;
-      btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න';
-      setTimeout(loadRecordCount, 1500);
-    })
-    .catch(function(err) {
-      showCustomAlert('දෝෂයක් සිදු විය: ' + err.message, 'danger');
-      btn.disabled = false;
-      btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න';
-    });
-  }
-</script>
+<!-- Custom JS -->
+<script src="app.js"></script>
 </body>
 </html>
