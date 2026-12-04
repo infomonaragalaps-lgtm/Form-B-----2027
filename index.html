@@ -182,6 +182,13 @@
               </select>
             </div>
           </div>
+
+          <!-- Extra Q9 Entries Container -->
+          <div id="q9ExtraEntries" class="mt-3"></div>
+
+          <button type="button" class="btn btn-sm btn-outline-primary fw-bold mt-3" id="addQ9EntryBtn">
+            <i class="bi bi-plus-circle-fill me-1"></i>තවත් ඉදිකිරීමක් / මාර්ගයක් එකතු කරන්න
+          </button>
         </div>
 
         <!-- Question 10 -->
@@ -304,6 +311,33 @@
       </div>
     </div>
   </form>
+</div>
+
+<!-- Colorful Submission Success Popup Modal -->
+<div class="modal fade" id="successPopupModal" tabindex="-1" aria-labelledby="successPopupLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content popup-card border-0 overflow-hidden">
+      <div class="popup-hero text-center text-white p-4">
+        <div class="popup-icon-ring mx-auto mb-3">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h4 class="fw-bold mb-1" id="successPopupLabel">අයදුම්පත සාර්ථකව ඉදිරිපත් විය!</h4>
+        <p class="mb-0 small opacity-90">ඔබගේ සමීක්ෂණ තොරතුරු පද්ධතියට ඇතුළත් කරන ලදී</p>
+      </div>
+      <div class="modal-body p-4 text-center bg-white">
+        <div class="app-no-box p-3 rounded-3 mb-3">
+          <div class="small fw-semibold text-muted mb-1">මීළඟ Application No. / යොමු අංකය</div>
+          <div class="app-no-value" id="nextAppNumber">2027-001</div>
+        </div>
+        <p class="text-secondary small mb-4">
+          ඉදිරි කටයුතු සඳහා මෙම යොමු අංකය සටහන් කර තබා ගන්න.
+        </p>
+        <button type="button" class="btn btn-popup-close w-100 fw-bold py-2" data-bs-dismiss="modal">
+          <i class="bi bi-hand-thumbs-up-fill me-2"></i>හරි, තේරුණා
+        </button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Bootstrap JS -->
