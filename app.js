@@ -1,6 +1,9 @@
 const WEB_APP_EXEC_URL = 'https://script.google.com/macros/s/AKfycbxy5pceCvwy7r6xInrBjOUYkVZFaqYQxuQuXYaBgXrHoRQ0_bxQx1__Zf9zI0a5AUgM/exec';
 const profileKeys = ['district', 'dsDivision', 'gnDivision', 'village', 'totalFamilies', 'totalPopulation', 'officerInfo'];
 
+let currentRecordCount = null;
+let extraEntryCounter = 0;
+
 document.addEventListener('DOMContentLoaded', () => {
   initProfileDefaults();
   bindEvents();
@@ -37,6 +40,8 @@ function bindEvents() {
     cb.addEventListener('change', updateQ9DynamicFields);
   });
 
+  document.getElementById('addQ9EntryBtn').addEventListener('click', addExtraQ9Entry);
+
   document.getElementById('noWaterFamilies').addEventListener('input', toggleNoWaterList);
   document.getElementById('hasTanks').addEventListener('change', toggleTankDetails);
   document.getElementById('hasNoElectricity').addEventListener('change', toggleElectricityList);
@@ -57,19 +62,39 @@ function showCustomAlert(message, type = 'success') {
 }
 
 function loadRecordCount() {
-  fetch(WEB_APP_EXEC_URL)
+  return fetch(WEB_APP_EXEC_URL)
     .then(response => response.json())
     .then(data => {
       if (data.status === 'success') {
-        document.getElementById('totalCount').innerText = data.count;
+        const parsedCount = parseInt(data.count, 10);
+        currentRecordCount = isNaN(parsedCount) ? 0 : parsedCount;
+        document.getElementById('totalCount').innerText = currentRecordCount;
       } else {
+        currentRecordCount = 0;
         document.getElementById('totalCount').innerText = '0';
       }
+      return currentRecordCount;
     })
     .catch(err => {
       console.error('Count error:', err);
       document.getElementById('totalCount').innerText = '-';
+      return currentRecordCount;
     });
+}
+
+function formatApplicationNumber(baseCount) {
+  if (typeof baseCount === 'number' && !isNaN(baseCount) && baseCount >= 0) {
+    const nextNum = String(baseCount + 1).padStart(3, '0');
+    return `2027-${nextNum}`;
+  }
+  return '2027-NEW';
+}
+
+function showSuccessPopup(appNumber) {
+  document.getElementById('nextAppNumber').innerText = appNumber;
+  const modalEl = document.getElementById('successPopupModal');
+  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+  modal.show();
 }
 
 function saveProfileLocal() {
@@ -136,15 +161,116 @@ function updateQ9DynamicFields() {
   });
 }
 
+// Add additional Q9 entry block
+function addExtraQ9Entry() {
+  extraEntryCounter += 1;
+  const extraContainer = document.getElementById('q9ExtraEntries');
+  const card = document.createElement('div');
+  card.className = 'extra-entry-card';
+  card.dataset.entryId = extraEntryCounter;
+
+  card.innerHTML = `
+    <div class="extra-entry-header">
+      <span><i class="bi bi-plus-square-dotted me-1"></i>අමතර ඉදිකිරීම / මාර්ගය #${extraEntryCounter}</span>
+      <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 remove-extra-btn" title="ඉවත් කරන්න">
+        <i class="bi bi-trash3-fill"></i>
+      </button>
+    </div>
+
+    <label class="form-label mt-1">ඉදිකිරීම් වර්ගය:</label>
+    <select class="form-select extra-q9-type">
+      <option value="">-- තෝරන්න --</option>
+      <option value="1. සපත්තු පාලම්">1. සපත්තු පාලම්</option>
+      <option value="2. බෝක්කු">2. බෝක්කු</option>
+      <option value="3. කල්වට් බෝක්කු">3. කල්වට් බෝක්කු</option>
+      <option value="4. පාලම්">4. පාලම්</option>
+      <option value="5. පැති බැමි / කාණු පද්ධති">5. පැති බැමි / කාණු පද්ධති</option>
+      <option value="6. ඒදඬු">6. ඒදඬු</option>
+      <option value="7. මාර්ග කාපට් / කොන්ක්‍රීට් කිරීම">7. මාර්ග කොන්ක්‍රීට්/කාපට්</option>
+    </select>
+
+    <label class="form-label">ගණන / දිග / විස්තරය:</label>
+    <input type="text" class="form-control extra-q9-detail" placeholder="උදා: බෝක්කු 2ක් හෝ දිග මීටර් 200">
+
+    <label class="form-label">මාර්ගයේ / ස්ථානයේ නම:</label>
+    <input type="text" class="form-control extra-q9-road" placeholder="මාර්ගයේ නම සඳහන් කරන්න">
+
+    <div class="row g-2">
+      <div class="col-md-6">
+        <label class="form-label">භාවිතා කරන පවුල් සංඛ්‍යාව:</label>
+        <input type="number" class="form-control extra-q9-families" placeholder="උදා: 30">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">දළ ඇස්තමේන්තු මුදල:</label>
+        <select class="form-select extra-q9-cost">
+          <option value="1. රු.මි 0.5 - අඩු">1. රු.මි 0.5 - අඩු</option>
+          <option value="2. රු.මි 1.00 - 2.00">2. රු.මි 1.00 - 2.00</option>
+          <option value="3. රු.මි 2.00 - 3.00">3. රු.මි 2.00 - 3.00</option>
+          <option value="4. රු.මි 5.00 - වැඩි">4. රු.මි 5.00 - වැඩි</option>
+        </select>
+      </div>
+    </div>
+  `;
+
+  card.querySelector('.remove-extra-btn').addEventListener('click', () => {
+    card.remove();
+  });
+
+  extraContainer.appendChild(card);
+}
+
+function getExtraQ9Entries() {
+  const cards = document.querySelectorAll('#q9ExtraEntries .extra-entry-card');
+  const entries = [];
+
+  cards.forEach((card, idx) => {
+    const type = card.querySelector('.extra-q9-type').value.trim();
+    const detail = card.querySelector('.extra-q9-detail').value.trim();
+    const road = card.querySelector('.extra-q9-road').value.trim();
+    const families = card.querySelector('.extra-q9-families').value.trim();
+    const cost = card.querySelector('.extra-q9-cost').value.trim();
+
+    if (type || detail || road || families) {
+      entries.push({
+        index: idx + 1,
+        type,
+        detail,
+        road,
+        families,
+        cost
+      });
+    }
+  });
+
+  return entries;
+}
+
 function getQ9MeasurementsSummary() {
-  const inputs = document.querySelectorAll('.q9-dynamic-input');
   const parts = [];
-  inputs.forEach(inp => {
+  document.querySelectorAll('.q9-dynamic-input').forEach(inp => {
     if (inp.value.trim() !== '') {
       parts.push(`${inp.dataset.structName}: ${inp.value.trim()}`);
     }
   });
+
+  getExtraQ9Entries().forEach(item => {
+    const info = [
+      item.type || 'ඉදිකිරීම',
+      item.detail ? `විස්තරය: ${item.detail}` : '',
+      item.road ? `ස්ථානය: ${item.road}` : '',
+      item.families ? `පවුල්: ${item.families}` : '',
+      item.cost ? `ඇස්තමේන්තුව: ${item.cost}` : ''
+    ].filter(Boolean).join(', ');
+    parts.push(`[අමතර #${item.index}] ${info}`);
+  });
+
   return parts.join(' | ');
+}
+
+function getAllQ9StructureTypes() {
+  const checked = Array.from(document.querySelectorAll('#structGroup input:checked')).map(cb => cb.value);
+  const extraTypes = getExtraQ9Entries().map(item => item.type).filter(Boolean);
+  return Array.from(new Set([...checked, ...extraTypes])).join(', ');
 }
 
 function toggleNoWaterList() {
@@ -175,7 +301,10 @@ function submitForm(e) {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>යොමු කරමින් පවතී...';
 
+  const predictedAppNo = formatApplicationNumber(currentRecordCount);
+
   const payload = {
+    applicationNo: predictedAppNo,
     district: document.getElementById('district').value,
     dsDivision: document.getElementById('dsDivision').value,
     gnDivision: document.getElementById('gnDivision').value,
@@ -184,7 +313,7 @@ function submitForm(e) {
     totalPopulation: document.getElementById('totalPopulation').value,
     officerInfo: document.getElementById('officerInfo').value,
     roadCondition: document.getElementById('roadCondition').value,
-    structureTypes: getCheckedValues('structGroup'),
+    structureTypes: getAllQ9StructureTypes(),
     structureMeasurements: getQ9MeasurementsSummary(),
     roadName: document.getElementById('roadName').value,
     roadFamilies: document.getElementById('roadFamilies').value,
@@ -215,20 +344,23 @@ function submitForm(e) {
     body: JSON.stringify(payload)
   })
   .then(() => {
-    showCustomAlert('තොරතුරු සාර්ථකව ඇතුළත් විය!', 'success');
     document.getElementById('surveyForm').reset();
     document.getElementById('q9Details').style.display = 'none';
     document.getElementById('q9DynamicInputs').innerHTML = '';
+    document.getElementById('q9ExtraEntries').innerHTML = '';
+    extraEntryCounter = 0;
     document.getElementById('noWaterPeopleBox').style.display = 'none';
     document.getElementById('tankDetailsBox').style.display = 'none';
     document.getElementById('noElectricityPeopleBox').style.display = 'none';
 
     btn.disabled = false;
     btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න';
+
+    showSuccessPopup(predictedAppNo);
     setTimeout(loadRecordCount, 1500);
   })
   .catch(err => {
-    showCustomAlert('දෝෂයක් සිදු විය: ' + err.message, 'danger');
+    showCustomAlert(`දෝෂයක් සිදු විය: ${err.message}`, 'danger');
     btn.disabled = false;
     btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න';
   });
