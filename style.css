@@ -300,3 +300,23 @@ textarea.form-control::placeholder {
     grid-template-columns: 1fr;
   }
 }
+/* Prominent Red Add Button */
+.btn-add-red {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  color: #ffffff;
+  border: 1.5px solid #b91c1c;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+  transition: all 0.2s ease;
+}
+
+.btn-add-red:hover,
+.btn-add-red:focus {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(185, 28, 28, 0.36);
+}
