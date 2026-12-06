@@ -7,7 +7,7 @@ body {
 }
 
 .main-wrapper {
-  max-width: 760px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
@@ -18,7 +18,7 @@ body {
   padding: 24px 18px;
   text-align: center;
   box-shadow: 0 10px 25px rgba(6, 95, 70, 0.22);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .hero-header h1 {
@@ -55,12 +55,52 @@ body {
   font-weight: 800;
 }
 
+/* Compact Tabs / Stepper Card */
+.compact-stepper-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.compact-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.compact-tab-btn {
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.compact-tab-btn:hover {
+  border-color: #0d9488;
+  background: #f0fdfa;
+  color: #065f46;
+}
+
+.compact-tab-btn.active {
+  background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+}
+
 /* Section Cards */
 .section-card {
   border: none;
   border-radius: 14px;
   box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   overflow: hidden;
   background: #ffffff;
 }
@@ -127,7 +167,7 @@ textarea.form-control::placeholder {
   opacity: 1;
 }
 
-/* Checkbox Cards */
+/* Checkbox & Radio Cards */
 .cb-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -154,7 +194,8 @@ textarea.form-control::placeholder {
   border-color: #14b8a6;
 }
 
-.cb-card input[type="checkbox"] {
+.cb-card input[type="checkbox"],
+.cb-card input[type="radio"] {
   width: 18px;
   height: 18px;
   min-width: 18px;
@@ -187,7 +228,7 @@ textarea.form-control::placeholder {
   margin-top: 10px;
 }
 
-/* Extra Q9 Entry Card */
+/* Extra Q10 Entry Card */
 .extra-entry-card {
   background: #ffffff;
   border: 1.5px solid #7dd3fc;
@@ -209,6 +250,21 @@ textarea.form-control::placeholder {
   font-size: 0.92rem;
 }
 
+/* External Wizard Footer Navigation Bar */
+.wizard-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  margin-top: 12px;
+}
+
 /* Attractive Submit Button */
 .btn-submit-gradient {
   background: linear-gradient(135deg, #059669 0%, #0284c7 50%, #7c3aed 100%);
@@ -216,10 +272,9 @@ textarea.form-control::placeholder {
   color: #ffffff;
   border: none;
   border-radius: 12px;
-  padding: 15px 22px;
-  font-size: 1.1rem;
+  padding: 12px 24px;
+  font-size: 1.05rem;
   font-weight: 700;
-  width: 100%;
   box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
   transition: 0.3s ease;
 }
@@ -292,14 +347,6 @@ textarea.form-control::placeholder {
   filter: brightness(1.06);
 }
 
-@media (max-width: 600px) {
-  .hero-header h1 {
-    font-size: 1.3rem;
-  }
-  .cb-grid {
-    grid-template-columns: 1fr;
-  }
-}
 /* Prominent Red Add Button */
 .btn-add-red {
   background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
@@ -319,4 +366,24 @@ textarea.form-control::placeholder {
   color: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 6px 14px rgba(185, 28, 28, 0.36);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px 8px 32px 8px;
+  }
+  .hero-header h1 {
+    font-size: 1.3rem;
+  }
+  .cb-grid {
+    grid-template-columns: 1fr;
+  }
+  .wizard-footer-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wizard-footer-nav .btn {
+    width: 100%;
+    margin-left: 0 !important;
+  }
 }
