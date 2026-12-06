@@ -30,17 +30,20 @@
   <!-- Live Alert Area -->
   <div id="alertContainer"></div>
 
-  <!-- Multi-Step Navigation Bar -->
-  <div class="d-flex flex-wrap gap-2 mb-3" id="stepNavBar">
-    <button type="button" class="btn btn-success fw-bold step-tab-btn" data-step-target="0">
-      01. මූලික තොරතුරු (1–7)
-    </button>
-    <button type="button" class="btn btn-outline-success fw-bold step-tab-btn" data-step-target="1">
-      02. මාර්ග, ප්‍රවාහනය, ජලය හා විදුලිය (8–14)
-    </button>
-    <button type="button" class="btn btn-outline-success fw-bold step-tab-btn" data-step-target="2">
-      03. පොදු ස්ථාන, ආපදා හා ඉඩම් (15–21)
-    </button>
+  <!-- Compact Stepper / Tabs Bar -->
+  <div class="compact-stepper-card mb-3">
+    <div class="d-flex justify-content-between align-items-center mb-2 small fw-bold">
+      <span>සම්පූර්ණ කර ඇති ප්‍රමාණය: <span id="progressPercentText">33%</span></span>
+      <span class="badge rounded-pill bg-success" id="stepCounterBadge">කොටස 01 / 03</span>
+    </div>
+    <div class="progress mb-2" style="height: 6px;">
+      <div class="progress-bar bg-success" id="wizardProgressBar" role="progressbar" style="width: 33%;"></div>
+    </div>
+    <div class="compact-tabs" id="stepNavBar">
+      <button type="button" class="compact-tab-btn active" data-step-target="0">01. මූලික</button>
+      <button type="button" class="compact-tab-btn" data-step-target="1">02. ප්‍රවාහන/ජලය/විදුලිය</button>
+      <button type="button" class="compact-tab-btn" data-step-target="2">03. පහසුකම්/ආපදා/ඉඩම්</button>
+    </div>
   </div>
 
   <!-- STEP 0 / SECTION 01 -->
@@ -49,11 +52,11 @@
       <i class="bi bi-geo-alt-fill me-2"></i>01. ගමේ මූලික පරිපාලන හා ජන සංඛ්‍යා තොරතුරු
     </div>
     <div class="card-body p-3 p-md-4">
-      <div id="profileDisplay" class="saved-banner mb-2" style="display:none;">
+      <div id="profileDisplay" class="saved-banner mb-3" style="display:none;">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
           <div><i class="bi bi-check-circle-fill me-1"></i><strong>සුරකින ලද ගම/වසම:</strong> <span id="dispSummary"></span></div>
           <button type="button" class="btn btn-sm btn-outline-success fw-bold" id="editProfileBtn">
-            <i class="bi bi-pencil-square me-1"></i>වෙනස් කරන්න
+            <i class="bi bi-pencil-square me-1"></i>සංශෝධනය කරන්න
           </button>
         </div>
       </div>
@@ -118,14 +121,9 @@
         <label class="form-label">7. නිලධාරියාගේ / ප්‍රජා නායකයාගේ නම සහ දුරකථන අංකය *</label>
         <input type="text" class="form-control" id="officerInfo" placeholder="උදා: කේ. පෙරේරා - 0771234567" required>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-          <button type="button" class="btn btn-success fw-bold" id="saveProfileBtn">
-            <i class="bi bi-save2 me-1"></i>1–7 තොරතුරු මෙම දුරකථනයේ සුරකින්න (Save)
-          </button>
-          <button type="button" class="btn btn-primary fw-bold next-step-btn" data-next="1">
-            ඊළඟ පියවර (Next) <i class="bi bi-arrow-right ms-1"></i>
-          </button>
-        </div>
+        <button type="button" class="btn btn-success mt-3 fw-bold" id="saveProfileBtn">
+          <i class="bi bi-save2 me-1"></i>1–7 තොරතුරු මෙම දුරකථනයේ සුරකින්න (Save)
+        </button>
       </div>
     </div>
   </div>
@@ -311,15 +309,6 @@
           <option value="සීමිත ප්‍රදේශයකට පමණක් පවතී">සීමිත ප්‍රදේශයකට පමණක් පවතී</option>
           <option value="ඉතා දුර්වලයි (සංඥා කුළුණු අවශ්‍යයි)">ඉතා දුර්වලයි (සංඥා කුළුණු අවශ්‍යයි)</option>
         </select>
-
-        <div class="d-flex justify-content-between align-items-center gap-2 mt-4">
-          <button type="button" class="btn btn-secondary fw-bold prev-step-btn" data-prev="0">
-            <i class="bi bi-arrow-left me-1"></i>පෙර පියවර (Previous)
-          </button>
-          <button type="button" class="btn btn-primary fw-bold next-step-btn" data-next="2">
-            ඊළඟ පියවර (Next) <i class="bi bi-arrow-right ms-1"></i>
-          </button>
-        </div>
       </div>
     </div>
 
@@ -376,17 +365,24 @@
           </div>
         </div>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
-          <button type="button" class="btn btn-secondary fw-bold prev-step-btn" data-prev="1">
-            <i class="bi bi-arrow-left me-1"></i>පෙර පියවර (Previous)
-          </button>
-          <button type="submit" id="submitBtn" class="btn btn-submit-gradient">
-            <i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න
-          </button>
-        </div>
       </div>
     </div>
   </form>
+
+  <!-- Form / Section වලින් එළියට ගත් External Wizard Navigation & Submit Bar -->
+  <div class="wizard-footer-nav" id="externalWizardNav">
+    <button type="button" class="btn btn-outline-secondary fw-bold" id="prevStepBtn" style="display:none;">
+      <i class="bi bi-arrow-left-circle-fill me-1"></i>පෙර පියවර (Previous)
+    </button>
+
+    <button type="button" class="btn btn-primary fw-bold ms-auto" id="nextStepBtn">
+      ඊළඟ පියවර (Next) <i class="bi bi-arrow-right-circle-fill ms-1"></i>
+    </button>
+
+    <button type="button" class="btn btn-submit-gradient ms-auto" id="externalSubmitBtn" style="display:none;">
+      <i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න
+    </button>
+  </div>
 </div>
 
 <!-- Colorful Submission Success Popup Modal -->
