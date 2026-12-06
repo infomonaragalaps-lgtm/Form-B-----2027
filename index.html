@@ -1,353 +1,289 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Form B - ග්‍රාමීය සංවර්ධන සමීක්ෂණය - 2027</title>
-
-  <!-- Bootstrap 5 CSS & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
-
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ග්‍රාමීය සංවර්ධන සමීක්ෂණය - 2027</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="container">
+    <header class="header-card">
+      <h1>ග්‍රාමීය සංවර්ධන සමීක්ෂණය - 2027</h1>
+      <p>පත්‍රිකා B: ගමේ පොදු යටිතල පහසුකම්, සමාජ-ආර්ථික දත්ත හා ප්‍රමුඛතා සංවර්ධන අවශ්‍යතා</p>
+    </header>
 
-<div class="main-wrapper">
-  <!-- Header Banner -->
-  <div class="hero-header">
-    <h1><i class="bi bi-clipboard2-data-fill me-2"></i>Form B - ග්‍රාමීය සංවර්ධන සමීක්ෂණය - 2027</h1>
-    <div class="hero-sub">ගමේ පොදු යටිතල පහසුකම් හා සංවර්ධන අවශ්‍යතා තොරතුරු පද්ධතිය</div>
-    <div class="counter-pill">
-      <i class="bi bi-people-fill"></i>
-      <span>මේ වන විට ලැබී ඇති අයදුම්පත් ගණන:</span>
-      <span id="totalCount" class="badge-num">...</span>
+    <!-- Multi-Step Wizard Stepper -->
+    <nav class="stepper" id="stepper" aria-label="Survey Steps">
+      <button type="button" class="step-pill active" data-step="0">01. මූලික පරිපාලන හා ජන සංඛ්‍යා</button>
+      <button type="button" class="step-pill" data-step="1">02. මාර්ග, ප්‍රවාහනය, ජලය, විදුලිය</button>
+      <button type="button" class="step-pill" data-step="2">03. පොදු පහසුකම්, ආපදා හා ප්‍රමුඛතා</button>
+    </nav>
+
+    <form id="surveyForm">
+      <!-- STEP 0: SECTION 01 -->
+      <section class="step-section active" data-step="0">
+        <div class="section-banner">01. ගමේ මූලික පරිපාලන හා ජන සංඛ්‍යා තොරතුරු</div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="q-label" for="district">1. දිස්ත්‍රික්කය</label>
+            <input type="text" id="district" name="district" value="Monaragala" required />
+          </div>
+
+          <div class="form-group">
+            <label class="q-label" for="dsDivision">2. ප්‍රාදේශීය ලේකම් කොට්ඨාසය</label>
+            <input type="text" id="dsDivision" name="dsDivision" placeholder="උදා: Monaragala" required />
+          </div>
+
+          <div class="form-group">
+            <label class="q-label" for="gnDivision">3. ග්‍රාම නිලධාරී වසම</label>
+            <input type="text" id="gnDivision" name="gnDivision" placeholder="උදා: 131 A - කුඹුක්කන" required />
+          </div>
+
+          <div class="form-group">
+            <label class="q-label" for="village">4. ගමේ නම</label>
+            <input type="text" id="village" name="village" required />
+          </div>
+
+          <div class="form-group">
+            <label class="q-label" for="totalFamilies">5. ගමේ මුළු පවුල් සංඛ්‍යාව</label>
+            <input type="number" id="totalFamilies" name="totalFamilies" min="0" required />
+          </div>
+
+          <div class="form-group">
+            <label class="q-label" for="totalPopulation">6. ගමේ මුළු ජන සංඛ්‍යාව</label>
+            <input type="number" id="totalPopulation" name="totalPopulation" min="0" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="q-label" for="officerInfo">7. නිලධාරියාගේ නම හා දුරකථනය</label>
+          <input type="text" id="officerInfo" name="officerInfo" placeholder="නම සහ දුරකථන අංකය" required />
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-next" data-next="1">ඊළඟ පියවර (Next) →</button>
+        </div>
+      </section>
+
+      <!-- STEP 1: SECTION 02 -->
+      <section class="step-section" data-step="1">
+        <div class="section-banner">02. මාර්ග, පොදු ප්‍රවාහනය, ජලය, විදුලිය හා සන්නිවේදන තත්ත්වය</div>
+
+        <!-- NEW Q8 -->
+        <div class="form-group">
+          <label class="q-label">8. පොදු ප්‍රවාහන පහසුකම් තත්ත්වය</label>
+          <div class="option-list">
+            <label class="option-item">
+              <input type="radio" name="publicTransport" value="ප්‍රමාණවත් බස් සේවාවක් ඇත" required />
+              <span>ප්‍රමාණවත් බස් සේවාවක් ඇත</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="publicTransport" value="සීමිත ගමන් වාර ගණනක් පමණි" />
+              <span>සීමිත ගමන් වාර ගණනක් පමණි</span>
+            </label>
+            <label class="option-item">
+              <input type="radio" name="publicTransport" value="පොදු ප්‍රවාහනය නොමැත" id="noTransportRadio" />
+              <span>පොදු ප්‍රවාහනය නොමැත (ප්‍රධාන පාරට දුර: km)</span>
+            </label>
+          </div>
+          <div class="sub-box" id="noTransportDistanceBox">
+            <label class="q-label" for="transportDistanceKm">ප්‍රධාන පාරට දුර (km):</label>
+            <input type="text" id="transportDistanceKm" name="transportDistanceKm" placeholder="උදා: 3.5 km" />
+          </div>
+        </div>
+
+        <!-- OLD Q8 -> NEW Q9 -->
+        <div class="form-group">
+          <label class="q-label" for="roadCondition">9. මාර්ගවල පොදු තත්ත්වය</label>
+          <select id="roadCondition" name="roadCondition">
+            <option value="">-- තෝරන්න --</option>
+            <option value="ඉතා හොඳයි (කාපට් / කොන්ක්‍රීට්)">ඉතා හොඳයි (කාපට් / කොන්ක්‍රීට්)</option>
+            <option value="සාමාන්‍යයි (කොටසක් පමණක් සකස් කර ඇත)">සාමාන්‍යයි (කොටසක් පමණක් සකස් කර ඇත)</option>
+            <option value="දුර්වලයි (බොරළු / අබලන් මාර්ග බහුලයි)">දුර්වලයි (බොරළු / අබලන් මාර්ග බහුලයි)</option>
+          </select>
+        </div>
+
+        <!-- OLD Q9 -> NEW Q10 -->
+        <div class="form-group">
+          <label class="q-label" for="structureTypes">10(අ). අවශ්‍ය ඉදිකිරීම් වර්ගය</label>
+          <input type="text" id="structureTypes" name="structureTypes" placeholder="උදා: බෝක්කු, පාලම්, මාර්ග කොන්ක්‍රීට් කිරීම" />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="q-label" for="structureMeasurements">10(ආ). ඉදිකිරීම් ගණන / දිග විස්තර</label>
+            <input type="text" id="structureMeasurements" name="structureMeasurements" />
+          </div>
+          <div class="form-group">
+            <label class="q-label" for="roadName">10(ඇ). මාර්ගයේ / ස්ථානයේ නම</label>
+            <input type="text" id="roadName" name="roadName" />
+          </div>
+          <div class="form-group">
+            <label class="q-label" for="roadFamilies">10(ඈ). භාවිතා කරන පවුල් සංඛ්‍යාව</label>
+            <input type="text" id="roadFamilies" name="roadFamilies" />
+          </div>
+          <div class="form-group">
+            <label class="q-label" for="estimatedCost">10(ඉ). දළ ඇස්තමේන්තු මුදල</label>
+            <input type="text" id="estimatedCost" name="estimatedCost" />
+          </div>
+        </div>
+
+        <div id="extraStructuresContainer"></div>
+        <button type="button" class="btn-add" id="addStructureBtn">+ Add තවත් ඉදිකිරීමක් එක් කරන්න</button>
+
+        <!-- OLD Q10 -> NEW Q11 -->
+        <div class="form-group mt-20">
+          <label class="q-label" for="waterSources">11(අ). පොදු පානීය ජල මූලාශ්‍ර</label>
+          <input type="text" id="waterSources" name="waterSources" />
+        </div>
+
+        <div class="form-group">
+          <label class="q-label" for="irrigationNeeds">11(ආ). ප්‍රතිසංස්කරණය කළ යුතු වැව්, අමුණු හෝ වාරි ඇළ මාර්ග විස්තර:</label>
+          <textarea id="irrigationNeeds" name="irrigationNeeds" placeholder="ප්‍රතිසංස්කරණය කළ යුතු වැව්, අමුණු හෝ වාරි ඇළ මාර්ග පිළිබඳ විස්තර සඳහන් කරන්න..."></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="q-label" for="noWaterFamilies">පානීය ජලය නොමැති පවුල් සංඛ්‍යාව</label>
+            <input type="number" id="noWaterFamilies" name="noWaterFamilies" min="0" />
+          </div>
+          <div class="form-group">
+            <label class="q-label" for="noWaterPeopleList">පානීය ජලය නොමැති අයගේ නම් හා දුරකථන අංක</label>
+            <input type="text" id="noWaterPeopleList" name="noWaterPeopleList" />
+          </div>
+        </div>
+
+        <!-- OLD Q11 -> NEW Q12 -->
+        <div class="form-group">
+          <label class="q-label" for="hasTanks">12(අ). වැව් / අමුණු තිබේ / නැත</label>
+          <select id="hasTanks" name="hasTanks">
+            <option value="">-- තෝරන්න --</option>
+            <option value="තිබේ">තිබේ</option>
+            <option value="නැත">නැත</option>
+          </select>
+        </div>
+
+        <!-- OLD Q12 -> NEW Q13 -->
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="q-label" for="hasNoElectricity">13(අ). විදුලිය නොමැති නිවාස තත්ත්වය / ගණන</label>
+            <input type="text" id="hasNoElectricity" name="hasNoElectricity" />
+          </div>
+          <div class="form-group">
+            <label class="q-label" for="noElectricityPeopleList">විදුලිය නොමැති අයගේ නම් හා දුරකථන අංක</label>
+            <input type="text" id="noElectricityPeopleList" name="noElectricityPeopleList" />
+          </div>
+        </div>
+
+        <!-- Street lights dropdown -> NEW Q13(ආ) -->
+        <div class="form-group">
+          <label class="q-label" for="streetLightNeedSelect">13(ආ). වීදි ලාම්පු අවශ්‍යතාව</label>
+          <select id="streetLightNeedSelect" name="streetLightNeed">
+            <option value="">-- තෝරන්න --</option>
+            <option value="අවශ්‍ය නැත">අවශ්‍ය නැත</option>
+            <option value="අවශ්‍යයි">අවශ්‍යයි</option>
+          </select>
+
+          <div class="sub-box" id="streetLightDetailsBox">
+            <div class="grid-3">
+              <div>
+                <label class="q-label" for="existingStreetLights">දැනට ඇති ලාම්පු සංඛ්‍යාව:</label>
+                <input type="number" id="existingStreetLights" name="existingStreetLights" min="0" />
+              </div>
+              <div>
+                <label class="q-label" for="repairStreetLights">අලුත්වැඩියා කළ යුතු සංඛ්‍යාව:</label>
+                <input type="number" id="repairStreetLights" name="repairStreetLights" min="0" />
+              </div>
+              <div>
+                <label class="q-label" for="newStreetLights">අලුතින් සවිකළ යුතු සංඛ්‍යාව:</label>
+                <input type="number" id="newStreetLights" name="newStreetLights" min="0" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OLD Q13 -> NEW Q14 -->
+        <div class="form-group">
+          <label class="q-label" for="signalStatus">14. දුරකථන / අන්තර්ජාල සංඥා (Signal) තත්ත්වය</label>
+          <select id="signalStatus" name="signalStatus">
+            <option value="">-- තෝරන්න --</option>
+            <option value="හොඳින් පවතී">හොඳින් පවතී</option>
+            <option value="සීමිත ප්‍රදේශයකට පමණක් පවතී">සීමිත ප්‍රදේශයකට පමණක් පවතී</option>
+            <option value="ඉතා දුර්වලයි">ඉතා දුර්වලයි</option>
+          </select>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-prev" data-prev="0">← පෙර පියවර (Previous)</button>
+          <button type="button" class="btn-next" data-next="2">ඊළඟ පියවර (Next) →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: SECTION 03 -->
+      <section class="step-section" data-step="2">
+        <div class="section-banner">03. ගම තුළ පිහිටි පොදු පහසුකම්, ආපදා හා ප්‍රමුඛතා</div>
+
+        <div class="form-group">
+          <label class="q-label" for="existingFacilities">15. ගමේ පවතින පොදු පහසුකම්</label>
+          <input type="text" id="existingFacilities" name="existingFacilities" />
+        </div>
+
+        <div class="form-group">
+          <label class="q-label" for="missingFacilities">16. අත්‍යවශ්‍යම නමුත් නොමැති පහසුකම්</label>
+          <input type="text" id="missingFacilities" name="missingFacilities" />
+        </div>
+
+        <div class="form-group">
+          <label class="q-label" for="disasters">17. ප්‍රධාන ස්වභාවික ආපදා / ගැටලු</label>
+          <input type="text" id="disasters" name="disasters" />
+        </div>
+
+        <div class="form-group">
+          <label class="q-label" for="priorities">18. ප්‍රමුඛතම සංවර්ධන අවශ්‍යතා 03</label>
+          <textarea id="priorities" name="priorities"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="q-label" for="notes">19. විශේෂ සටහන් / අමතර යෝජනා</label>
+          <textarea id="notes" name="notes"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="q-label" for="dangerousPlaces">20. අනතුරු සහිත ස්ථාන, පාරවල් හෝ වෙනත්</label>
+          <textarea id="dangerousPlaces" name="dangerousPlaces"></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="q-label" for="govUncultivatedLand">21(i). වගා කළ හැකි එහෙත් වගා නොකළ රජයේ ඉඩම් ප්‍රමාණය</label>
+            <input type="text" id="govUncultivatedLand" name="govUncultivatedLand" />
+          </div>
+          <div class="form-group">
+            <label class="q-label" for="privateUncultivatedLand">21(ii). වගා කළ හැකි එහෙත් වගා නොකළ පෞද්ගලික ඉඩම් ප්‍රමාණය</label>
+            <input type="text" id="privateUncultivatedLand" name="privateUncultivatedLand" />
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-prev" data-prev="1">← පෙර පියවර (Previous)</button>
+          <button type="submit" class="btn-submit" id="submitBtn">තොරතුරු යොමු කරන්න (Submit)</button>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-card">
+      <h2 class="modal-title">සාර්ථකව යොමු කරන ලදී!</h2>
+      <p>ඔබගේ සමීක්ෂණ තොරතුරු Google Sheet එකේ සුරැකුණා.</p>
+      <div class="app-no-badge" id="generatedAppNo">SURV-2027-0001</div>
+      <button type="button" class="btn-next modal-close-btn" id="closeModalBtn">නව පෝරමයක් පුරවන්න</button>
     </div>
   </div>
 
-  <!-- Live Alert Area -->
-  <div id="alertContainer"></div>
-
-  <!-- SECTION 01 -->
-  <div class="section-card">
-    <div class="sec-header-1">
-      <i class="bi bi-geo-alt-fill me-2"></i>01. ගමේ හා නිලධාරියාගේ මූලික තොරතුරු (1–7)
-    </div>
-    <div class="card-body p-3 p-md-4">
-      <div id="profileDisplay" class="saved-banner mb-2" style="display:none;">
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
-          <div><i class="bi bi-check-circle-fill me-1"></i><strong>සුරකින ලද ගම/වසම:</strong> <span id="dispSummary"></span></div>
-          <button type="button" class="btn btn-sm btn-outline-success fw-bold" id="editProfileBtn">
-            <i class="bi bi-pencil-square me-1"></i>වෙනස් කරන්න
-          </button>
-        </div>
-      </div>
-
-      <div id="profileFields">
-        <div class="row g-2">
-          <div class="col-md-6">
-            <label class="form-label">1. දිස්ත්‍රික්කය *</label>
-            <input type="text" class="form-control" id="district" value="Monaragala" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">2. ප්‍රාදේශීය ලේකම් කොට්ඨාසය *</label>
-            <input type="text" class="form-control" id="dsDivision" value="Monaragala" required>
-          </div>
-        </div>
-
-        <label class="form-label">3. ග්‍රාම නිලධාරී වසම හා අංකය *</label>
-        <select class="form-select" id="gnDivision" required>
-          <option value="">-- ග්‍රාම නිලධාරී වසම තෝරන්න --</option>
-          <option value="125 - කහම්බාන">125 - කහම්බාන</option>
-          <option value="125 A - මාරාව">125 A - මාරාව</option>
-          <option value="125 B - තෙනගල්ලන්ද">125 B - තෙනගල්ලන්ද</option>
-          <option value="127 - කොලොන්වින්න">127 - කොලොන්වින්න</option>
-          <option value="127 A - වෙහෙරගල">127 A - වෙහෙරගල</option>
-          <option value="127 B - බෝහිටිය">127 B - බෝහිටිය</option>
-          <option value="129 - මුප්පනේ">129 - මුප්පනේ</option>
-          <option value="129 A - කව්ඩාව">129 A - කව්ඩාව</option>
-          <option value="129 B - මොනරාගල">129 B - මොනරාගල</option>
-          <option value="129 C - හුලංදාව">129 C - හුලංදාව</option>
-          <option value="129 D - හිදිකිවුල">129 D - හිදිකිවුල</option>
-          <option value="129 E - මාගන්දනමුල්ල">129 E - මාගන්දනමුල්ල</option>
-          <option value="129 F - විහාරමුල්ල">129 F - විහාරමුල්ල</option>
-          <option value="129 G - හුලංදාව වම">129 G - හුලංදාව වම</option>
-          <option value="129 H - හුලංදාව දකුණ">129 H - හුලංදාව දකුණ</option>
-          <option value="129 I - අලියාවත්ත">129 I - අලියාවත්ත</option>
-          <option value="130 - බටුගම්මන">130 - බටුගම්මන</option>
-          <option value="130 A - නක්කල">130 A - නක්කල</option>
-          <option value="130 B - වැලියාය">130 B - වැලියාය</option>
-          <option value="130 C - දෙබැද්දේකිවුල">130 C - දෙබැද්දේකිවුල</option>
-          <option value="130 D - රත්තනපිටිය">130 D - රත්තනපිටිය</option>
-          <option value="130 E - ටැංවත්ත">130 E - ටැංවත්ත</option>
-          <option value="130 F - ගුරුහෙල">130 F - ගුරුහෙල</option>
-          <option value="131 A - කුඹුක්කන">131 A - කුඹුක්කන</option>
-          <option value="131 B - මදුරුකැටිය">131 B - මදුරුකැටිය</option>
-          <option value="131 C - හොරොම්බුව">131 C - හොරොම්බුව</option>
-        </select>
-
-        <label class="form-label">4. ගමේ නම *</label>
-        <input type="text" class="form-control" id="village" required>
-
-        <div class="row g-2">
-          <div class="col-md-6">
-            <label class="form-label">5. ගමේ මුළු පවුල් සංඛ්‍යාව *</label>
-            <input type="number" class="form-control" id="totalFamilies" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">6. ගමේ මුළු ජන සංඛ්‍යාව (දළ වශයෙන්)</label>
-            <input type="number" class="form-control" id="totalPopulation">
-          </div>
-        </div>
-
-        <label class="form-label">7. නිලධාරියාගේ / ප්‍රජා නායකයාගේ නම සහ දුරකථන අංකය *</label>
-        <input type="text" class="form-control" id="officerInfo" placeholder="උදා: කේ. පෙරේරා - 0771234567" required>
-
-        <button type="button" class="btn btn-success mt-3 fw-bold" id="saveProfileBtn">
-          <i class="bi bi-save2 me-1"></i>1–7 තොරතුරු මෙම දුරකථනයේ සුරකින්න (Save)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <form id="surveyForm">
-    <!-- SECTION 02 -->
-    <div class="section-card">
-      <div class="sec-header-2">
-        <i class="bi bi-signpost-split-fill me-2"></i>02. මාර්ග, ඉදිකිරීම්, ජලය, වැව් හා විදුලිය (8–13)
-      </div>
-      <div class="card-body p-3 p-md-4">
-
-        <label class="form-label">8. ගමේ ප්‍රධාන සහ අතුරු මාර්ගවල පොදු තත්ත්වය</label>
-        <select class="form-select" id="roadCondition">
-          <option value="ඉතා හොඳයි (කාපට් / කොන්ක්‍රීට්)">ඉතා හොඳයි (කාපට් / කොන්ක්‍රීට් කර ඇත)</option>
-          <option value="සාමාන්‍යයි (කොටසක් පමණක් සකස් කර ඇත)">සාමාන්‍යයි (කොටසක් පමණක් සකස් කර ඇත)</option>
-          <option value="දුර්වලයි (බොරළු / අබලන් මාර්ග බහුලයි)">දුර්වලයි (බොරළු / අබලන් මාර්ග බහුලයි)</option>
-        </select>
-
-        <!-- Question 09 -->
-        <label class="form-label">9. අලුත්වැඩියා කළ යුතු හෝ අලුතින් ඉදිකළ යුතු ඉදිකිරීම් තෝරන්න:</label>
-        <div class="cb-grid" id="structGroup">
-          <label class="cb-card">
-            <input type="checkbox" value="1. සපත්තු පාලම්" data-detail-label="සපත්තු පාලම් කීයද / දිග කොපමණද?" data-placeholder="උදා: සපත්තු පාලම් 2 (දිග මීටර් 15)">
-            <span>1. සපත්තු පාලම්</span>
-          </label>
-          <label class="cb-card">
-            <input type="checkbox" value="2. බෝක්කු" data-detail-label="බෝක්කු කීයද?" data-placeholder="උදා: බෝක්කු 3ක්">
-            <span>2. බෝක්කු</span>
-          </label>
-          <label class="cb-card">
-            <input type="checkbox" value="3. කල්වට් බෝක්කු" data-detail-label="කල්වට් බෝක්කු කීයද?" data-placeholder="උදා: කල්වට් බෝක්කු 2ක්">
-            <span>3. කල්වට් බෝක්කු</span>
-          </label>
-          <label class="cb-card">
-            <input type="checkbox" value="4. පාලම්" data-detail-label="පාලම් කීයද / දිග කොපමණද?" data-placeholder="උදා: පාලම් 1 (දිග මීටර් 20)">
-            <span>4. පාලම්</span>
-          </label>
-          <label class="cb-card">
-            <input type="checkbox" value="5. පැති බැමි / කාණු පද්ධති" data-detail-label="පැති බැමි / කාණු පද්ධති කොච්චර දිගද?" data-placeholder="උදා: දිග මීටර් 150ක්">
-            <span>5. පැති බැමි / කාණු පද්ධති</span>
-          </label>
-          <label class="cb-card">
-            <input type="checkbox" value="6. ඒදඬු" data-detail-label="ඒදඬු කීයද / දිග කොපමණද?" data-placeholder="උදා: ඒදඬු 2ක් (දිග මීටර් 12)">
-            <span>6. ඒදඬු</span>
-          </label>
-          <label class="cb-card">
-            <input type="checkbox" value="7. මාර්ග කාපට් / කොන්ක්‍රීට් කිරීම" data-detail-label="මාර්ගය කොච්චර දිගද? (මීටර් / කි.මී.)" data-placeholder="උදා: දිග මීටර් 500 / කි.මී. 1.2">
-            <span>7. මාර්ග කොන්ක්‍රීට්/කාපට්</span>
-          </label>
-        </div>
-
-<div id="q9Details" class="dynamic-box-blue" style="display:none;">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-            <div class="fw-bold text-primary">
-              <i class="bi bi-rulers me-1"></i>තෝරාගත් ඉදිකිරීම් වල නිශ්චිත විස්තර:
-            </div>
-            <button type="button" class="btn btn-add-red" id="addQ9EntryBtn">
-              <i class="bi bi-plus-lg me-1"></i>තවත් එකතු කරන්න
-            </button>
-          </div>
-          <div id="q9DynamicInputs"></div>
-
-          <label class="form-label">මාර්ගයේ / ස්ථානයේ නම:</label>
-          <input type="text" class="form-control" id="roadName" placeholder="මාර්ගයේ නම සඳහන් කරන්න">
-
-          <div class="row g-2">
-            <div class="col-md-6">
-              <label class="form-label">භාවිතා කරන පවුල් සංඛ්‍යාව:</label>
-              <input type="number" class="form-control" id="roadFamilies" placeholder="උදා: 45">
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">දළ ඇස්තමේන්තු මුදල:</label>
-              <select class="form-select" id="estimatedCost">
-                <option value="1. රු.මි 0.5 - අඩු">1. රු.මි 0.5 - අඩු</option>
-                <option value="2. රු.මි 1.00 - 2.00">2. රු.මි 1.00 - 2.00</option>
-                <option value="3. රු.මි 2.00 - 3.00">3. රු.මි 2.00 - 3.00</option>
-                <option value="4. රු.මි 5.00 - වැඩි">4. රු.මි 5.00 - වැඩි</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Extra Q9 Entries Container -->
-          <div id="q9ExtraEntries" class="mt-3"></div>
-          
-          </div>
-
-        <!-- Question 10 -->
-        <label class="form-label">10(අ). ගමට පවතින පොදු පානීය ජල මූලාශ්‍ර</label>
-        <div class="cb-grid" id="waterGroup">
-          <label class="cb-card"><input type="checkbox" value="ජාතික ජල සම්පාදන නල ජලය"> <span>ජාතික ජල සම්පාදන නල ජලය</span></label>
-          <label class="cb-card"><input type="checkbox" value="ප්‍රජා ජල ව්‍යාපෘති"> <span>ප්‍රජා ජල ව්‍යාපෘති</span></label>
-          <label class="cb-card"><input type="checkbox" value="RO ජල පෙරහන් මධ්‍යස්ථාන"> <span>RO ජල පෙරහන් මධ්‍යස්ථාන</span></label>
-          <label class="cb-card"><input type="checkbox" value="පොදු ළිං / නළ ළිං"> <span>පොදු ළිං / නළ ළිං</span></label>
-          <label class="cb-card"><input type="checkbox" value="ස්වභාවික උල්පත් / වැව්"> <span>ස්වභාවික උල්පත් / වැව්</span></label>
-        </div>
-
-        <label class="form-label">10(ආ). පානීය ජලය නොමැති පවුල් සංඛ්‍යාව *</label>
-        <input type="number" class="form-control" id="noWaterFamilies" min="0" placeholder="පානීය ජලය නොමැති පවුල් ගණන (නැතිනම් 0 යොදන්න)" required>
-
-        <div id="noWaterPeopleBox" class="dynamic-box-amber" style="display:none;">
-          <label class="form-label mt-0 text-dark">
-            <i class="bi bi-droplet-half text-primary me-1"></i>පානීය ජලය නොමැති අයගේ නම් හා දුරකථන අංක (1. 2. 3. 4. 5. ලෙස):
-          </label>
-          <textarea class="form-control" id="noWaterPeopleList" rows="4" placeholder="1. කේ. සුමනපාල - 0771234567&#10;2. ඒ. කමලාවතී - 0719876543&#10;3. ..."></textarea>
-        </div>
-
-        <!-- Question 11 -->
-        <label class="form-label">11. ගම තුළ වැව් / අමුණු තිබේද?</label>
-        <select class="form-select" id="hasTanks">
-          <option value="නැත">නැත</option>
-          <option value="තිබේ">තිබේ</option>
-        </select>
-
-        <div id="tankDetailsBox" class="dynamic-box-blue" style="display:none;">
-          <label class="form-label mt-0">ප්‍රතිසංස්කරණය කළ යුතු වැව්, අමුණු හෝ වාරි ඇළ මාර්ග විස්තර:</label>
-          <input type="text" class="form-control" id="irrigationNeeds" placeholder="වැවේ / අමුණේ නම සහ අවශ්‍ය ප්‍රතිසංස්කරණ සඳහන් කරන්න">
-        </div>
-
-        <!-- Question 12 -->
-        <label class="form-label">12(අ). විදුලිය නොමැති නිවාස තිබේද?</label>
-        <select class="form-select" id="hasNoElectricity">
-          <option value="නැත (සියලු නිවාස වලට විදුලිය ඇත)">නැත (සියලු නිවාස වලට විදුලිය ඇත)</option>
-          <option value="විදුලිය නොමැති නිවාස ඇත">විදුලිය නොමැති නිවාස ඇත</option>
-        </select>
-
-        <div id="noElectricityPeopleBox" class="dynamic-box-amber" style="display:none;">
-          <label class="form-label mt-0 text-dark">
-            <i class="bi bi-lightning-charge-fill text-warning me-1"></i>විදුලිය නොමැති අයගේ නම් හා දුරකථන අංක (1. 2. 3. ලෙස):
-          </label>
-          <textarea class="form-control" id="noElectricityPeopleList" rows="4" placeholder="1. එම්. නිමල් - 0771122334&#10;2. පී. සිරිපාල - 0765544332&#10;3. ..."></textarea>
-        </div>
-
-        <label class="form-label">12(ආ). අවශ්‍ය වීදි ලාම්පු ගණන</label>
-        <input type="text" class="form-control" id="electricityNeeds" placeholder="උදා: වීදි ලාම්පු 10 අවශ්‍යයි">
-
-        <!-- Question 13 -->
-        <label class="form-label">13. දුරකථන සහ අන්තර්ජාල සංඥා (Signal) තත්ත්වය</label>
-        <select class="form-select" id="signalStatus">
-          <option value="හොඳින් පවතී">හොඳින් පවතී</option>
-          <option value="සීමිත ප්‍රදේශයකට පමණක් පවතී">සීමිත ප්‍රදේශයකට පමණක් පවතී</option>
-          <option value="ඉතා දුර්වලයි (සංඥා කුළුණු අවශ්‍යයි)">ඉතා දුර්වලයි (සංඥා කුළුණු අවශ්‍යයි)</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- SECTION 03 -->
-    <div class="section-card">
-      <div class="sec-header-3">
-        <i class="bi bi-building-check me-2"></i>03. පොදු ස්ථාන, ආපදා, අනතුරු සහිත ස්ථාන හා ඉඩම් හඳුනා ගැනීම (14–20)
-      </div>
-      <div class="card-body p-3 p-md-4">
-
-        <label class="form-label">14. ගම තුළ දැනට පවතින පොදු පහසුකම්</label>
-        <div class="cb-grid" id="facilityGroup">
-          <label class="cb-card"><input type="checkbox" value="පාසලක්"> <span>පාසලක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="පෙර පාසලක්"> <span>පෙර පාසලක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="ප්‍රජා ශාලාවක්"> <span>ප්‍රජා ශාලාවක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="ග්‍රාමීය රෝහලක් / සායනයක්"> <span>ග්‍රාමීය රෝහලක් / සායනයක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="පුස්තකාලයක් / ක්‍රීඩා පිටියක්"> <span>පුස්තකාලයක් / ක්‍රීඩා පිටියක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="කෘෂි / කිරි එකතු කිරීමේ මධ්‍යස්ථානයක්"> <span>කෘෂි / කිරි මධ්‍යස්ථානයක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="පොදු සුසාන භූමියක්"> <span>පොදු සුසාන භූමියක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="ආගමික ස්ථාන"> <span>ආගමික ස්ථාන</span></label>
-        </div>
-
-        <label class="form-label">15. ගමට අත්‍යවශ්‍යම නමුත් දැනට නොමැති පොදු පහසුකම්</label>
-        <input type="text" class="form-control" id="missingFacilities">
-
-        <label class="form-label">16. ගමට බලපාන ප්‍රධාන ස්වභාවික ආපදා / ගැටලු</label>
-        <div class="cb-grid" id="disasterGroup">
-          <label class="cb-card"><input type="checkbox" value="දැඩි නියඟය"> <span>දැඩි නියඟය</span></label>
-          <label class="cb-card"><input type="checkbox" value="ගංවතුර"> <span>ගංවතුර</span></label>
-          <label class="cb-card"><input type="checkbox" value="නායයෑම් අවදානම"> <span>නායයෑම් අවදානම</span></label>
-          <label class="cb-card"><input type="checkbox" value="අලි - මිනිස් ගැටුම"> <span>අලි - මිනිස් ගැටුම</span></label>
-          <label class="cb-card"><input type="checkbox" value="වන සතුන්ගෙන් වගා හානි"> <span>වන සතුන්ගෙන් වගා හානි</span></label>
-          <label class="cb-card"><input type="checkbox" value="විශේෂ ආපදා නොමැත"> <span>විශේෂ ආපදා නොමැත</span></label>
-        </div>
-
-        <label class="form-label">17. ගමට කඩිනමින් ඉටුවිය යුතු ප්‍රමුඛතම සංවර්ධන අවශ්‍යතා 03 (1, 2, 3 ලෙස) *</label>
-        <textarea class="form-control" id="priorities" rows="3" required></textarea>
-
-        <label class="form-label">18. විශේෂ සටහන් / අමතර යෝජනා</label>
-        <textarea class="form-control" id="notes" rows="2"></textarea>
-
-        <!-- Question 19 -->
-        <label class="form-label">19. අනතුරු සහිත ස්ථාන, පාරවල් හෝ වෙනත්</label>
-        <textarea class="form-control" id="dangerousPlaces" rows="2" placeholder="අනතුරුදායක වංගු, කැඩුණු පාලම්, ළිං හෝ වෙනත් අනතුරු සහිත ස්ථාන සඳහන් කරන්න"></textarea>
-
-        <!-- Question 20 -->
-        <label class="form-label">20. ඉඩම් හඳුනා ගැනීම (හඳුනාගත් ප්‍රමාණය අක්කර / පර්චස් / හෙක්ටයාර වලින් සඳහන් කරන්න):</label>
-        <div class="dynamic-box-purple">
-          <div class="mb-2">
-            <label class="form-label mt-0">i. වගා කළ හැකි එහෙත් වගා නොකළ රජයේ ඉඩම් ප්‍රමාණය:</label>
-            <input type="text" class="form-control" id="govUncultivatedLand" placeholder="උදා: අක්කර 15 (හෝ නොමැත)">
-          </div>
-          <div>
-            <label class="form-label mt-2">ii. වගා කළ හැකි එහෙත් වගා නොකළ පෞද්ගලික ඉඩම් ප්‍රමාණය:</label>
-            <input type="text" class="form-control" id="privateUncultivatedLand" placeholder="උදා: අක්කර 08 (හෝ නොමැත)">
-          </div>
-        </div>
-
-        <button type="submit" id="submitBtn" class="btn btn-submit-gradient mt-4">
-          <i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න
-        </button>
-      </div>
-    </div>
-  </form>
-</div>
-
-<!-- Colorful Submission Success Popup Modal -->
-<div class="modal fade" id="successPopupModal" tabindex="-1" aria-labelledby="successPopupLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content popup-card border-0 overflow-hidden">
-      <div class="popup-hero text-center text-white p-4">
-        <div class="popup-icon-ring mx-auto mb-3">
-          <i class="bi bi-check-lg"></i>
-        </div>
-        <h4 class="fw-bold mb-1" id="successPopupLabel">තොරතුරු පත්‍රිකාව සාර්ථකව ලැබුණා.... </h4>
-        <p class="mb-0 small opacity-90">ඔබගේ සමීක්ෂණ තොරතුරු පද්ධතියට ඇතුළත් කරන ලදී</p>
-      </div>
-      <div class="modal-body p-4 text-center bg-white">
-        <div class="app-no-box p-3 rounded-3 mb-3">
-          <div class="small fw-semibold text-muted mb-1">මීළඟ Application No. / යොමු අංකය</div>
-          <div class="app-no-value" id="nextAppNumber">2027-001</div>
-        </div>
-        <p class="text-secondary small mb-4">
-          ඉදිරි කටයුතු සඳහා මෙම යොමු අංකය සටහන් කර තබා ගන්න.<br>
-          මේ සම්බන්ධව අමතර තොරතුරු සඳහා 0777300350 / 0719300350 අමතන්න
-        </p>
-        <button type="button" class="btn btn-popup-close w-100 fw-bold py-2" data-bs-dismiss="modal">
-          <i class="bi bi-hand-thumbs-up-fill me-2"></i>හරි, තේරුණා
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Custom JS -->
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
