@@ -38,25 +38,20 @@ function bindEvents() {
   document.getElementById('saveProfileBtn').addEventListener('click', saveProfileLocal);
   document.getElementById('editProfileBtn').addEventListener('click', editProfile);
 
-  // Step navigation buttons & top step tabs
-  document.querySelectorAll('.next-step-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = parseInt(btn.dataset.next, 10);
-      if (target === 1 && !validateStep0()) return;
-      setStep(target);
-    });
+  // External Previous / Next buttons & Compact Tabs
+  document.getElementById('prevStepBtn').addEventListener('click', () => {
+    if (currentStep > 0) setStep(currentStep - 1);
   });
 
-  document.querySelectorAll('.prev-step-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = parseInt(btn.dataset.prev, 10);
-      setStep(target);
-    });
+  document.getElementById('nextStepBtn').addEventListener('click', () => {
+    if (currentStep === 0 && !validateStep0()) return;
+    if (currentStep < 2) setStep(currentStep + 1);
   });
 
-  document.querySelectorAll('.step-tab-btn').forEach(btn => {
+  document.querySelectorAll('.compact-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = parseInt(btn.dataset.stepTarget, 10);
+      if (target > 0 && currentStep === 0 && !validateStep0()) return;
       setStep(target);
     });
   });
@@ -66,6 +61,7 @@ function bindEvents() {
     radio.addEventListener('change', toggleTransportDistance);
   });
 
+  // Q10 structure checkboxes
   document.querySelectorAll('#structGroup input[type="checkbox"]').forEach(cb => {
     cb.addEventListener('change', updateQ9DynamicFields);
   });
@@ -76,6 +72,17 @@ function bindEvents() {
   document.getElementById('hasTanks').addEventListener('change', toggleTankDetails);
   document.getElementById('hasNoElectricity').addEventListener('change', toggleElectricityList);
   document.getElementById('streetLightNeed').addEventListener('change', toggleStreetLightDetails);
+
+  // External Submit button triggers form submission cleanly
+  document.getElementById('externalSubmitBtn').addEventListener('click', () => {
+    const form = document.getElementById('surveyForm');
+    if (typeof form.requestSubmit === 'function') {
+      form.requestSubmit();
+    } else {
+      form.dispatchEvent(new Event('submit', { cancelable: true }));
+    }
+  });
+
   document.getElementById('surveyForm').addEventListener('submit', submitForm);
 }
 
@@ -88,15 +95,29 @@ function setStep(stepIndex) {
     sec.style.display = (idx === stepIndex) ? 'block' : 'none';
   });
 
-  document.querySelectorAll('.step-tab-btn').forEach((btn, idx) => {
-    if (idx === stepIndex) {
-      btn.classList.remove('btn-outline-success');
-      btn.classList.add('btn-success');
-    } else {
-      btn.classList.remove('btn-success');
-      btn.classList.add('btn-outline-success');
-    }
+  // Update compact tabs
+  document.querySelectorAll('.compact-tab-btn').forEach((btn, idx) => {
+    btn.classList.toggle('active', idx === stepIndex);
   });
+
+  // Update progress bar & step counter badge
+  const percent = Math.round(((stepIndex + 1) / steps.length) * 100);
+  const progressBar = document.getElementById('wizardProgressBar');
+  const percentText = document.getElementById('progressPercentText');
+  const badge = document.getElementById('stepCounterBadge');
+
+  if (progressBar) progressBar.style.width = `${percent}%`;
+  if (percentText) percentText.innerText = `${percent}%`;
+  if (badge) badge.innerText = `කොටස 0${stepIndex + 1} / 0${steps.length}`;
+
+  // Update external Previous / Next / Submit buttons
+  const prevBtn = document.getElementById('prevStepBtn');
+  const nextBtn = document.getElementById('nextStepBtn');
+  const submitBtn = document.getElementById('externalSubmitBtn');
+
+  if (prevBtn) prevBtn.style.display = (stepIndex > 0) ? 'inline-flex' : 'none';
+  if (nextBtn) nextBtn.style.display = (stepIndex < steps.length - 1) ? 'inline-flex' : 'none';
+  if (submitBtn) submitBtn.style.display = (stepIndex === steps.length - 1) ? 'inline-flex' : 'none';
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -129,42 +150,6 @@ function showCustomAlert(message, type = 'success') {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function loadRecordCount() {
-  return fetch(WEB_APP_EXEC_URL)
-    .then(response => response.json())
-    .then(data => {
-      if (data.status === 'success') {
-        const parsedCount = parseInt(data.count, 10);
-        currentRecordCount = isNaN(parsedCount) ? 0 : parsedCount;
-        document.getElementById('totalCount').innerText = currentRecordCount;
-      } else {
-        currentRecordCount = 0;
-        document.getElementById('totalCount').innerText = '0';
-      }
-      return currentRecordCount;
-    })
-    .catch(err => {
-      console.error('Count error:', err);
-      document.getElementById('totalCount').innerText = '-';
-      return currentRecordCount;
-    });
-}
-
-function formatApplicationNumber(baseCount) {
-  if (typeof baseCount === 'number' && !isNaN(baseCount) && baseCount >= 0) {
-    const nextNum = String(baseCount + 1).padStart(3, '0');
-    return `2027-${nextNum}`;
-  }
-  return '2027-NEW';
-}
-
-function showSuccessPopup(appNumber) {
-  document.getElementById('nextAppNumber').innerText = appNumber;
-  const modalEl = document.getElementById('successPopupModal');
-  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-  modal.show();
-}
-
 function saveProfileLocal() {
   const p = {};
   profileKeys.forEach(k => {
@@ -179,18 +164,21 @@ function saveProfileLocal() {
   }
   localStorage.setItem('villageProfile2027', JSON.stringify(p));
   showSavedBanner(p);
+  showCustomAlert('1–7 මූලික තොරතුරු මෙම දුරකථනයේ සාර්ථකව සුරකින ලදී.', 'success');
   return true;
 }
 
+// Keep #profileFields visible even after saving
 function showSavedBanner(p) {
-  document.getElementById('profileFields').style.display = 'none';
+  document.getElementById('profileFields').style.display = 'block';
   document.getElementById('profileDisplay').style.display = 'block';
   document.getElementById('dispSummary').innerText = `${p.village} (${p.gnDivision}) - ${p.officerInfo}`;
 }
 
 function editProfile() {
   document.getElementById('profileFields').style.display = 'block';
-  document.getElementById('profileDisplay').style.display = 'none';
+  document.getElementById('profileDisplay').style.display = 'block';
+  document.getElementById('village').focus();
 }
 
 function getSelectedPublicTransport() {
@@ -239,7 +227,6 @@ function updateQ9DynamicFields() {
     container.appendChild(div);
   });
 }
-
 // Add additional Q10 (formerly Q9) entry block
 function addExtraQ9Entry() {
   extraEntryCounter += 1;
@@ -383,9 +370,44 @@ function getStreetLightSummary() {
   const fresh = document.getElementById('newStreetLights').value.trim() || '0';
   return `අවශ්‍යයි (දැනට ඇති: ${existing}, අලුත්වැඩියා කළ යුතු: ${repair}, අලුතින් සවිකළ යුතු: ${fresh})`;
 }
-
 function getCheckedValues(groupId) {
   return Array.from(document.querySelectorAll(`#${groupId} input:checked`)).map(cb => cb.value).join(', ');
+}
+
+function loadRecordCount() {
+  return fetch(WEB_APP_EXEC_URL)
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success') {
+        const parsedCount = parseInt(data.count, 10);
+        currentRecordCount = isNaN(parsedCount) ? 0 : parsedCount;
+        document.getElementById('totalCount').innerText = currentRecordCount;
+      } else {
+        currentRecordCount = 0;
+        document.getElementById('totalCount').innerText = '0';
+      }
+      return currentRecordCount;
+    })
+    .catch(err => {
+      console.error('Count error:', err);
+      document.getElementById('totalCount').innerText = '-';
+      return currentRecordCount;
+    });
+}
+
+function formatApplicationNumber(baseCount) {
+  if (typeof baseCount === 'number' && !isNaN(baseCount) && baseCount >= 0) {
+    const nextNum = String(baseCount + 1).padStart(3, '0');
+    return `2027-${nextNum}`;
+  }
+  return '2027-NEW';
+}
+
+function showSuccessPopup(appNumber) {
+  document.getElementById('nextAppNumber').innerText = appNumber;
+  const modalEl = document.getElementById('successPopupModal');
+  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+  modal.show();
 }
 
 function submitForm(e) {
@@ -395,7 +417,8 @@ function submitForm(e) {
     return;
   }
 
-  const btn = document.getElementById('submitBtn');
+  const btn = document.getElementById('externalSubmitBtn');
+  const origBtnHtml = btn.innerHTML;
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>යොමු කරමින් පවතී...';
 
@@ -456,7 +479,7 @@ function submitForm(e) {
     document.getElementById('streetLightDetailsBox').style.display = 'none';
 
     btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න';
+    btn.innerHTML = origBtnHtml;
 
     setStep(0);
     showSuccessPopup(predictedAppNo);
@@ -465,6 +488,6 @@ function submitForm(e) {
   .catch(err => {
     showCustomAlert(`දෝෂයක් සිදු විය: ${err.message}`, 'danger');
     btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න';
+    btn.innerHTML = origBtnHtml;
   });
 }
