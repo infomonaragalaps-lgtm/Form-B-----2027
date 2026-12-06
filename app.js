@@ -3,10 +3,12 @@ const profileKeys = ['district', 'dsDivision', 'gnDivision', 'village', 'totalFa
 
 let currentRecordCount = null;
 let extraEntryCounter = 0;
+let currentStep = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
   initProfileDefaults();
   bindEvents();
+  setStep(0);
   loadRecordCount();
 });
 
@@ -36,6 +38,34 @@ function bindEvents() {
   document.getElementById('saveProfileBtn').addEventListener('click', saveProfileLocal);
   document.getElementById('editProfileBtn').addEventListener('click', editProfile);
 
+  // Step navigation buttons & top step tabs
+  document.querySelectorAll('.next-step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = parseInt(btn.dataset.next, 10);
+      if (target === 1 && !validateStep0()) return;
+      setStep(target);
+    });
+  });
+
+  document.querySelectorAll('.prev-step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = parseInt(btn.dataset.prev, 10);
+      setStep(target);
+    });
+  });
+
+  document.querySelectorAll('.step-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = parseInt(btn.dataset.stepTarget, 10);
+      setStep(target);
+    });
+  });
+
+  // Q8 Public transport toggle
+  document.querySelectorAll('input[name="publicTransport"]').forEach(radio => {
+    radio.addEventListener('change', toggleTransportDistance);
+  });
+
   document.querySelectorAll('#structGroup input[type="checkbox"]').forEach(cb => {
     cb.addEventListener('change', updateQ9DynamicFields);
   });
@@ -45,7 +75,45 @@ function bindEvents() {
   document.getElementById('noWaterFamilies').addEventListener('input', toggleNoWaterList);
   document.getElementById('hasTanks').addEventListener('change', toggleTankDetails);
   document.getElementById('hasNoElectricity').addEventListener('change', toggleElectricityList);
+  document.getElementById('streetLightNeed').addEventListener('change', toggleStreetLightDetails);
   document.getElementById('surveyForm').addEventListener('submit', submitForm);
+}
+
+function setStep(stepIndex) {
+  const steps = document.querySelectorAll('.wizard-step');
+  if (stepIndex < 0 || stepIndex >= steps.length) return;
+
+  currentStep = stepIndex;
+  steps.forEach((sec, idx) => {
+    sec.style.display = (idx === stepIndex) ? 'block' : 'none';
+  });
+
+  document.querySelectorAll('.step-tab-btn').forEach((btn, idx) => {
+    if (idx === stepIndex) {
+      btn.classList.remove('btn-outline-success');
+      btn.classList.add('btn-success');
+    } else {
+      btn.classList.remove('btn-success');
+      btn.classList.add('btn-outline-success');
+    }
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateStep0() {
+  const district = document.getElementById('district').value.trim();
+  const dsDivision = document.getElementById('dsDivision').value.trim();
+  const gnDivision = document.getElementById('gnDivision').value.trim();
+  const village = document.getElementById('village').value.trim();
+  const totalFamilies = document.getElementById('totalFamilies').value.trim();
+  const officerInfo = document.getElementById('officerInfo').value.trim();
+
+  if (!district || !dsDivision || !gnDivision || !village || !totalFamilies || !officerInfo) {
+    showCustomAlert('කරුණාකර 01 කොටසේ අත්‍යවශ්‍ය (*) තොරතුරු සම්පූර්ණ කර ඊළඟ පියවරට යන්න.', 'danger');
+    return false;
+  }
+  return true;
 }
 
 function showCustomAlert(message, type = 'success') {
@@ -125,7 +193,18 @@ function editProfile() {
   document.getElementById('profileDisplay').style.display = 'none';
 }
 
-// Dynamic Q9 inputs based on selected checkboxes
+function getSelectedPublicTransport() {
+  const checked = document.querySelector('input[name="publicTransport"]:checked');
+  return checked ? checked.value : '';
+}
+
+function toggleTransportDistance() {
+  const val = getSelectedPublicTransport();
+  document.getElementById('noTransportDistanceBox').style.display =
+    (val === 'පොදු ප්‍රවාහනය නොමැත') ? 'block' : 'none';
+}
+
+// Dynamic Q10 (formerly Q9) inputs based on selected checkboxes
 function updateQ9DynamicFields() {
   const checkboxes = document.querySelectorAll('#structGroup input:checked');
   const q9Details = document.getElementById('q9Details');
@@ -161,7 +240,7 @@ function updateQ9DynamicFields() {
   });
 }
 
-// Add additional Q9 entry block
+// Add additional Q10 (formerly Q9) entry block
 function addExtraQ9Entry() {
   extraEntryCounter += 1;
   const extraContainer = document.getElementById('q9ExtraEntries');
@@ -289,13 +368,32 @@ function toggleElectricityList() {
   document.getElementById('noElectricityPeopleBox').style.display = (val === 'විදුලිය නොමැති නිවාස ඇත') ? 'block' : 'none';
 }
 
+function toggleStreetLightDetails() {
+  const val = document.getElementById('streetLightNeed').value;
+  document.getElementById('streetLightDetailsBox').style.display = (val === 'අවශ්‍යයි') ? 'block' : 'none';
+}
+
+function getStreetLightSummary() {
+  const need = document.getElementById('streetLightNeed').value;
+  if (need !== 'අවශ්‍යයි') {
+    return need || 'අවශ්‍ය නැත';
+  }
+  const existing = document.getElementById('existingStreetLights').value.trim() || '0';
+  const repair = document.getElementById('repairStreetLights').value.trim() || '0';
+  const fresh = document.getElementById('newStreetLights').value.trim() || '0';
+  return `අවශ්‍යයි (දැනට ඇති: ${existing}, අලුත්වැඩියා කළ යුතු: ${repair}, අලුතින් සවිකළ යුතු: ${fresh})`;
+}
+
 function getCheckedValues(groupId) {
   return Array.from(document.querySelectorAll(`#${groupId} input:checked`)).map(cb => cb.value).join(', ');
 }
 
 function submitForm(e) {
   e.preventDefault();
-  if (!saveProfileLocal()) return;
+  if (!saveProfileLocal()) {
+    setStep(0);
+    return;
+  }
 
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
@@ -312,6 +410,8 @@ function submitForm(e) {
     totalFamilies: document.getElementById('totalFamilies').value,
     totalPopulation: document.getElementById('totalPopulation').value,
     officerInfo: document.getElementById('officerInfo').value,
+    publicTransport: getSelectedPublicTransport(),
+    transportDistanceKm: document.getElementById('transportDistanceKm').value,
     roadCondition: document.getElementById('roadCondition').value,
     structureTypes: getAllQ9StructureTypes(),
     structureMeasurements: getQ9MeasurementsSummary(),
@@ -325,7 +425,7 @@ function submitForm(e) {
     irrigationNeeds: document.getElementById('irrigationNeeds').value,
     hasNoElectricity: document.getElementById('hasNoElectricity').value,
     noElectricityPeopleList: document.getElementById('noElectricityPeopleList').value,
-    electricityNeeds: document.getElementById('electricityNeeds').value,
+    streetLightNeed: getStreetLightSummary(),
     signalStatus: document.getElementById('signalStatus').value,
     existingFacilities: getCheckedValues('facilityGroup'),
     missingFacilities: document.getElementById('missingFacilities').value,
@@ -345,6 +445,7 @@ function submitForm(e) {
   })
   .then(() => {
     document.getElementById('surveyForm').reset();
+    document.getElementById('noTransportDistanceBox').style.display = 'none';
     document.getElementById('q9Details').style.display = 'none';
     document.getElementById('q9DynamicInputs').innerHTML = '';
     document.getElementById('q9ExtraEntries').innerHTML = '';
@@ -352,10 +453,12 @@ function submitForm(e) {
     document.getElementById('noWaterPeopleBox').style.display = 'none';
     document.getElementById('tankDetailsBox').style.display = 'none';
     document.getElementById('noElectricityPeopleBox').style.display = 'none';
+    document.getElementById('streetLightDetailsBox').style.display = 'none';
 
     btn.disabled = false;
     btn.innerHTML = '<i class="bi bi-send-fill me-2"></i>තොරතුරු යොමු කරන්න';
 
+    setStep(0);
     showSuccessPopup(predictedAppNo);
     setTimeout(loadRecordCount, 1500);
   })
