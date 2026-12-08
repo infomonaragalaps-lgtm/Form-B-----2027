@@ -374,6 +374,30 @@ function getCheckedValues(groupId) {
   return Array.from(document.querySelectorAll(`#${groupId} input:checked`)).map(cb => cb.value).join(', ');
 }
 
+function formatLastApplicationNumber(baseCount) {
+  if (typeof baseCount === 'number' && !isNaN(baseCount) && baseCount > 0) {
+    const lastNum = String(baseCount).padStart(3, '0');
+    return `2027-${lastNum}`;
+  }
+  return '2027-000';
+}
+
+function updateHeaderApplicationNumbers(baseCount) {
+  const lastEl = document.getElementById('lastAppNumber');
+  const nextHeaderEl = document.getElementById('nextAppNumberHeader');
+  const totalEl = document.getElementById('totalCount');
+
+  if (typeof baseCount === 'number' && !isNaN(baseCount) && baseCount >= 0) {
+    if (lastEl) lastEl.innerText = formatLastApplicationNumber(baseCount);
+    if (nextHeaderEl) nextHeaderEl.innerText = formatApplicationNumber(baseCount);
+    if (totalEl) totalEl.innerText = baseCount;
+  } else {
+    if (lastEl) lastEl.innerText = '-';
+    if (nextHeaderEl) nextHeaderEl.innerText = '2027-NEW';
+    if (totalEl) totalEl.innerText = '-';
+  }
+}
+
 function loadRecordCount() {
   return fetch(WEB_APP_EXEC_URL)
     .then(response => response.json())
@@ -381,16 +405,15 @@ function loadRecordCount() {
       if (data.status === 'success') {
         const parsedCount = parseInt(data.count, 10);
         currentRecordCount = isNaN(parsedCount) ? 0 : parsedCount;
-        document.getElementById('totalCount').innerText = currentRecordCount;
       } else {
         currentRecordCount = 0;
-        document.getElementById('totalCount').innerText = '0';
       }
+      updateHeaderApplicationNumbers(currentRecordCount);
       return currentRecordCount;
     })
     .catch(err => {
       console.error('Count error:', err);
-      document.getElementById('totalCount').innerText = '-';
+      updateHeaderApplicationNumbers(null);
       return currentRecordCount;
     });
 }
