@@ -17,15 +17,29 @@
 
 <div class="main-wrapper">
   <!-- Header Banner -->
-  <div class="hero-header">
-    <h1><i class="bi bi-clipboard2-data-fill me-2"></i>Form B - ග්‍රාමීය සංවර්ධන සමීක්ෂණය - 2027</h1>
-    <div class="hero-sub">ගමේ පොදු යටිතල පහසුකම් හා සංවර්ධන අවශ්‍යතා තොරතුරු පද්ධතිය</div>
-    <div class="counter-pill">
-      <i class="bi bi-people-fill"></i>
-      <span>මේ වන විට ලැබී ඇති අයදුම්පත් ගණන:</span>
-      <span id="totalCount" class="badge-num">...</span>
+  <header class="hero-header">
+    <div class="hero-top-row">
+      <span class="hero-unit-badge">
+        <i class="bi bi-building-gear me-1"></i>ප්‍රාදේශීය සංවර්ධන සැලසුම් ඒකකය
+      </span>
+      <span class="hero-form-badge">Form B</span>
     </div>
-  </div>
+
+    <h1><i class="bi bi-clipboard2-data-fill me-2"></i>ග්‍රාමීය සංවර්ධන සමීක්ෂණය - 2027</h1>
+    <div class="hero-sub">ගමේ පොදු යටිතල පහසුකම් හා සංවර්ධන අවශ්‍යතා තොරතුරු පද්ධතිය</div>
+
+    <div class="hero-app-box">
+      <div class="hero-app-row">
+        <span class="hero-app-label">අවසන් අයදුම්පත් අංකය:</span>
+        <span id="lastAppNumber" class="app-pill app-pill-last">2027-000</span>
+      </div>
+      <div class="hero-app-row">
+        <span class="hero-app-label">ඊළඟ අයදුම්පත් අංකය:</span>
+        <span id="nextAppNumberHeader" class="app-pill app-pill-next">2027-001</span>
+      </div>
+      <span id="totalCount" class="d-none">0</span>
+    </div>
+  </header>
 
   <!-- Live Alert Area -->
   <div id="alertContainer"></div>
@@ -127,7 +141,6 @@
       </div>
     </div>
   </div>
-
   <form id="surveyForm">
     <!-- STEP 1 / SECTION 02 -->
     <div class="section-card wizard-step" data-step="1" style="display:none;">
@@ -311,7 +324,6 @@
         </select>
       </div>
     </div>
-
     <!-- STEP 2 / SECTION 03 -->
     <div class="section-card wizard-step" data-step="2" style="display:none;">
       <div class="sec-header-3">
