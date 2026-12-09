@@ -344,63 +344,69 @@
           <option value="ඉතා දුර්වලයි (සංඥා කුළුණු අවශ්‍යයි)">ඉතා දුර්වලයි (සංඥා කුළුණු අවශ්‍යයි)</option>
         </select>
       </div>
-    </div>
-    
-    <!-- STEP 2 / SECTION 03 -->
+    </div>   
+
+<!-- STEP 2 / SECTION 03 -->
     <div class="section-card wizard-step" data-step="2" style="display:none;">
       <div class="sec-header-3">
-        <i class="bi bi-building-check me-2"></i>03. පොදු ස්ථාන, ආපදා, අනතුරු සහිත ස්ථාන හා ඉඩම් හඳුනා ගැනීම (15–21)
+        <i class="bi bi-building-fill-check me-2"></i>03. ගම තුළ පිහිටි පොදු ආයතන හා සේවා මධ්‍යස්ථාන (23–24)
       </div>
       <div class="card-body p-3 p-md-4">
 
-        <label class="form-label">15. ගම තුළ දැනට පවතින පොදු පහසුකම්</label>
+        <!-- Q23 -->
+        <label class="form-label">23. ගම තුළ දැනට පවතින පොදු පහසුකම් (ඇති ඒවා පමණක් සලකුණු කරන්න):</label>
         <div class="cb-grid" id="facilityGroup">
           <label class="cb-card"><input type="checkbox" value="පාසලක්"> <span>පාසලක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="පෙර පාසලක්"> <span>පෙර පාසලක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="ප්‍රජා ශාලාවක්"> <span>ප්‍රජා ශාලාවක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="ග්‍රාමීය රෝහලක් / සායනයක්"> <span>ග්‍රාමීය රෝහලක් / සායනයක්</span></label>
+          <label class="cb-card"><input type="checkbox" value="පෙර පාසලක් / දිවා සුරැකුම් මධ්‍යස්ථානයක්"> <span>පෙර පාසලක් / දිවා සුරැකුම් මධ්‍යස්ථානයක්</span></label>
           <label class="cb-card"><input type="checkbox" value="පුස්තකාලයක් / ක්‍රීඩා පිටියක්"> <span>පුස්තකාලයක් / ක්‍රීඩා පිටියක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="කෘෂි / කිරි එකතු කිරීමේ මධ්‍යස්ථානයක්"> <span>කෘෂි / කිරි මධ්‍යස්ථානයක්</span></label>
+          <label class="cb-card"><input type="checkbox" value="ප්‍රජා ශාලාවක්"> <span>ප්‍රජා ශාලාවක්</span></label>
+          <label class="cb-card"><input type="checkbox" value="ග්‍රාමීය රෝහලක් / මාතෘ සායනයක්"> <span>ග්‍රාමීය රෝහලක් / මාතෘ සායනයක්</span></label>
+          <label class="cb-card"><input type="checkbox" value="කෘෂි / කිරි එකතු කිරීමේ මධ්‍යස්ථානයක්"> <span>කෘෂි / කිරි එකතු කිරීමේ මධ්‍යස්ථානයක්</span></label>
           <label class="cb-card"><input type="checkbox" value="පොදු සුසාන භූමියක්"> <span>පොදු සුසාන භූමියක්</span></label>
-          <label class="cb-card"><input type="checkbox" value="ආගමික ස්ථාන"> <span>ආගමික ස්ථාන</span></label>
+          <label class="cb-card"><input type="checkbox" value="ආගමික ස්ථාන (පන්සල් / පල්ලි / කෝවිල්)"> <span>ආගමික ස්ථාන (පන්සල් / පල්ලි / කෝවිල්)</span></label>
+          <label class="cb-card"><input type="checkbox" value="පොදු වෙළඳපොළක් / සති පොළක්"> <span>පොදු වෙළඳපොළක් / සති පොළක්</span></label>
         </div>
 
-        <label class="form-label">16. ගමට අත්‍යවශ්‍යම නමුත් දැනට නොමැති පොදු පහසුකම්</label>
-        <input type="text" class="form-control" id="missingFacilities">
-
-        <label class="form-label">17. ගමට බලපාන ප්‍රධාන ස්වභාවික ආපදා / ගැටලු</label>
-        <div class="cb-grid" id="disasterGroup">
-          <label class="cb-card"><input type="checkbox" value="දැඩි නියඟය"> <span>දැඩි නියඟය</span></label>
-          <label class="cb-card"><input type="checkbox" value="ගංවතුර"> <span>ගංවතුර</span></label>
-          <label class="cb-card"><input type="checkbox" value="නායයෑම් අවදානම"> <span>නායයෑම් අවදානම</span></label>
-          <label class="cb-card"><input type="checkbox" value="අලි - මිනිස් ගැටුම"> <span>අලි - මිනිස් ගැටුම</span></label>
-          <label class="cb-card"><input type="checkbox" value="වන සතුන්ගෙන් වගා හානි"> <span>වන සතුන්ගෙන් වගා හානි</span></label>
-          <label class="cb-card"><input type="checkbox" value="විශේෂ ආපදා නොමැත"> <span>විශේෂ ආපදා නොමැත</span></label>
-        </div>
-
-        <label class="form-label">18. ගමට කඩිනමින් ඉටුවිය යුතු ප්‍රමුඛතම සංවර්ධන අවශ්‍යතා 03 (1, 2, 3 ලෙස) *</label>
-        <textarea class="form-control" id="priorities" rows="3" required></textarea>
-
-        <label class="form-label">19. විශේෂ සටහන් / අමතර යෝජනා</label>
-        <textarea class="form-control" id="notes" rows="2"></textarea>
-
-        <label class="form-label">20. අනතුරු සහිත ස්ථාන, පාරවල් හෝ වෙනත්</label>
-        <textarea class="form-control" id="dangerousPlaces" rows="2" placeholder="අනතුරුදායක වංගු, කැඩුණු පාලම්, ළිං හෝ වෙනත් අනතුරු සහිත ස්ථාන සඳහන් කරන්න"></textarea>
-
-        <label class="form-label">21. ඉඩම් හඳුනා ගැනීම (හඳුනාගත් ප්‍රමාණය අක්කර / පර්චස් / හෙක්ටයාර වලින් සඳහන් කරන්න):</label>
-        <div class="dynamic-box-purple">
-          <div class="mb-2">
-            <label class="form-label mt-0">i. වගා කළ හැකි එහෙත් වගා නොකළ රජයේ ඉඩම් ප්‍රමාණය:</label>
-            <input type="text" class="form-control" id="govUncultivatedLand" placeholder="උදා: අක්කර 15 (හෝ නොමැත)">
-          </div>
-          <div>
-            <label class="form-label mt-2">ii. වගා කළ හැකි එහෙත් වගා නොකළ පෞද්ගලික ඉඩම් ප්‍රමාණය:</label>
-            <input type="text" class="form-control" id="privateUncultivatedLand" placeholder="උදා: අක්කර 08 (හෝ නොමැත)">
-          </div>
-        </div>
+        <!-- Q24 -->
+        <label class="form-label" for="missingFacilities">24. ගමට අත්‍යවශ්‍යම නමුත් දැනට නොමැති පොදු ගොඩනැගිල්ලක් හෝ පහසුකමක් ඇත්නම් සඳහන් කරන්න:</label>
+        <textarea class="form-control" id="missingFacilities" rows="3" placeholder="උදා: ප්‍රජා ශාලාවක්, මාතෘ සායනයක් හෝ පොදු සුසාන භූමියක්..."></textarea>
 
       </div>
     </div>
+
+    <!-- STEP 3 / SECTION 04 -->
+    <div class="section-card wizard-step" data-step="3" style="display:none;">
+      <div class="sec-header-4">
+        <i class="bi bi-briefcase-fill me-2"></i>04. ජීවනෝපාය, ආර්ථික තත්ත්වය හා කෘෂිකාර්මික අවශ්‍යතා (25–26)
+      </div>
+      <div class="card-body p-3 p-md-4">
+
+        <!-- Q25 -->
+        <label class="form-label">25. ගමේ ජනතාවගේ ප්‍රධාන ජීවනෝපාය මාර්ග (බහුලව යෙදෙන අංශ සලකුණු කරන්න):</label>
+        <div class="cb-grid" id="livelihoodGroup">
+          <label class="cb-card"><input type="checkbox" value="වී ගොවිතැන"> <span>වී ගොවිතැන</span></label>
+          <label class="cb-card"><input type="checkbox" value="හේන් / එළවළු / පළතුරු වගාව"> <span>හේන් / එළවළු / පළතුරු වගාව</span></label>
+          <label class="cb-card"><input type="checkbox" value="කුළුබඩු / අපනයන භෝග"> <span>කුළුබඩු / අපනයන භෝග</span></label>
+          <label class="cb-card"><input type="checkbox" value="සත්ත්ව පාලනය / කිරි ගොවිතැන"> <span>සත්ත්ව පාලනය / කිරි ගොවිතැන</span></label>
+          <label class="cb-card"><input type="checkbox" value="සුළු පරිමාණ කර්මාන්ත / ස්වයං රැකියා"> <span>සුළු පරිමාණ කර්මාන්ත / ස්වයං රැකියා</span></label>
+          <label class="cb-card"><input type="checkbox" value="රාජ්‍ය / පෞද්ගලික අංශයේ රැකියා / කුලී වැඩ"> <span>රාජ්‍ය / පෞද්ගලික අංශයේ රැකියා / කුලී වැඩ</span></label>
+        </div>
+
+        <!-- Q26 -->
+        <label class="form-label">26. කෘෂිකර්මාන්තය හා ස්වයං රැකියා දියුණු කිරීමට පවතින ප්‍රධාන බාධක හා අවශ්‍යතා:</label>
+        <div class="cb-grid" id="agriNeedsGroup">
+          <label class="cb-card"><input type="checkbox" value="කෘෂි ළිං / සූර්ය බල ජල පොම්ප හිඟය"> <span>කෘෂි ළිං / සූර්ය බල ජල පොම්ප හිඟය</span></label>
+          <label class="cb-card"><input type="checkbox" value="වෙළඳපොළ සම්බන්ධතා හා ප්‍රවාහන ගැටලු"> <span>වෙළඳපොළ සම්බන්ධතා හා ප්‍රවාහන ගැටලු</span></label>
+          <label class="cb-card"><input type="checkbox" value="අස්වනු ගබඩා කිරීමේ / සැකසීමේ මධ්‍යස්ථාන නොමැතිකම"> <span>අස්වනු ගබඩා කිරීමේ / සැකසීමේ මධ්‍යස්ථාන නොමැතිකම</span></label>
+          <label class="cb-card"><input type="checkbox" value="තරුණ තරුණියන් සඳහා වෘත්තීය පුහුණු / ණය පහසුකම් අවශ්‍යතාව"> <span>තරුණ තරුණියන් සඳහා වෘත්තීය පුහුණු / ණය පහසුකම් අවශ්‍යතාව</span></label>
+        </div>
+
+        <label class="form-label" for="livelihoodProposals">විශේෂිත ජීවනෝපාය / ස්වයං රැකියා ව්‍යාපෘති යෝජනා:</label>
+        <textarea class="form-control" id="livelihoodProposals" rows="3" placeholder="ගමට ගැළපෙන විශේෂිත කෘෂිකාර්මික හෝ ස්වයං රැකියා ව්‍යාපෘති යෝජනා ඇත්නම් සඳහන් කරන්න"></textarea>
+
+      </div>
+    </div>
+    
   </form>
 
   <!-- Form / Section වලින් එළියට ගත් External Wizard Navigation & Submit Bar -->
