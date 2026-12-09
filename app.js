@@ -68,7 +68,13 @@ function bindEvents() {
 
   document.getElementById('addQ9EntryBtn').addEventListener('click', addExtraQ9Entry);
 
-  document.getElementById('noWaterFamilies').addEventListener('input', toggleNoWaterList);
+  // Q11(a) Severe water shortage checkbox & family count dynamic rows
+  const severeWaterCb = document.getElementById('severeWaterShortageCb');
+  if (severeWaterCb) {
+    severeWaterCb.addEventListener('change', toggleSevereWaterShortage);
+  }
+  document.getElementById('noWaterFamilies').addEventListener('input', renderNoWaterPeopleRows);
+
   document.getElementById('hasTanks').addEventListener('change', toggleTankDetails);
   document.getElementById('hasNoElectricity').addEventListener('change', toggleElectricityList);
   document.getElementById('streetLightNeed').addEventListener('change', toggleStreetLightDetails);
@@ -339,10 +345,101 @@ function getAllQ9StructureTypes() {
   return Array.from(new Set([...checked, ...extraTypes])).join(', ');
 }
 
-function toggleNoWaterList() {
-  const count = parseInt(document.getElementById('noWaterFamilies').value, 10);
-  const box = document.getElementById('noWaterPeopleBox');
-  box.style.display = (!isNaN(count) && count > 0) ? 'block' : 'none';
+// Q11(a) & (b) Severe water shortage box and dynamic Name + Phone rows
+function toggleSevereWaterShortage() {
+  const cb = document.getElementById('severeWaterShortageCb');
+  const box = document.getElementById('severeWaterShortageBox');
+  const isChecked = cb ? cb.checked : false;
+
+  box.style.display = isChecked ? 'block' : 'none';
+
+  if (!isChecked) {
+    document.getElementById('noWaterFamilies').value = '';
+    document.getElementById('noWaterPeopleCard').style.display = 'none';
+    document.getElementById('noWaterPeopleRowsContainer').innerHTML = '';
+  } else {
+    renderNoWaterPeopleRows();
+  }
+}
+
+function renderNoWaterPeopleRows() {
+  const cb = document.getElementById('severeWaterShortageCb');
+  const card = document.getElementById('noWaterPeopleCard');
+  const container = document.getElementById('noWaterPeopleRowsContainer');
+
+  if (!cb || !cb.checked) {
+    card.style.display = 'none';
+    container.innerHTML = '';
+    return;
+  }
+
+  let count = parseInt(document.getElementById('noWaterFamilies').value, 10);
+  if (isNaN(count) || count <= 0) {
+    card.style.display = 'none';
+    container.innerHTML = '';
+    return;
+  }
+
+  // Safety cap to prevent accidental browser freeze on huge numbers
+  if (count > 200) {
+    count = 200;
+  }
+
+  const existingRows = [];
+  container.querySelectorAll('.water-person-row').forEach(row => {
+    existingRows.push({
+      name: row.querySelector('.water-person-name')?.value || '',
+      phone: row.querySelector('.water-person-phone')?.value || ''
+    });
+  });
+
+  card.style.display = 'block';
+  container.innerHTML = '';
+
+  for (let i = 0; i < count; i++) {
+    const savedName = existingRows[i] ? existingRows[i].name : '';
+    const savedPhone = existingRows[i] ? existingRows[i].phone : '';
+
+    const row = document.createElement('div');
+    row.className = 'water-person-row';
+    row.innerHTML = `
+      <div class="water-row-num">${i + 1}</div>
+      <div>
+        <input type="text" class="form-control water-person-name" value="${escapeHtmlAttr(savedName)}" placeholder="${i + 1}. නම ඇතුළත් කරන්න">
+      </div>
+      <div>
+        <input type="tel" class="form-control water-person-phone" value="${escapeHtmlAttr(savedPhone)}" placeholder="දුරකථන අංකය">
+      </div>
+    `;
+    container.appendChild(row);
+  }
+}
+
+function getNoWaterPeopleSummary() {
+  const cb = document.getElementById('severeWaterShortageCb');
+  if (!cb || !cb.checked) return '';
+
+  const rows = document.querySelectorAll('#noWaterPeopleRowsContainer .water-person-row');
+  const lines = [];
+
+  rows.forEach((row, idx) => {
+    const name = row.querySelector('.water-person-name')?.value.trim() || '';
+    const phone = row.querySelector('.water-person-phone')?.value.trim() || '';
+    if (name || phone) {
+      const contactPart = phone ? ` - ${phone}` : '';
+      lines.push(`${idx + 1}. ${name}${contactPart}`);
+    }
+  });
+
+  return lines.join('\n');
+}
+
+function escapeHtmlAttr(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 function toggleTankDetails() {
@@ -466,7 +563,7 @@ function submitForm(e) {
     estimatedCost: document.getElementById('estimatedCost').value,
     waterSources: getCheckedValues('waterGroup'),
     noWaterFamilies: document.getElementById('noWaterFamilies').value,
-    noWaterPeopleList: document.getElementById('noWaterPeopleList').value,
+    noWaterPeopleList: getNoWaterPeopleSummary(),
     hasTanks: document.getElementById('hasTanks').value,
     irrigationNeeds: document.getElementById('irrigationNeeds').value,
     hasNoElectricity: document.getElementById('hasNoElectricity').value,
@@ -496,7 +593,9 @@ function submitForm(e) {
     document.getElementById('q9DynamicInputs').innerHTML = '';
     document.getElementById('q9ExtraEntries').innerHTML = '';
     extraEntryCounter = 0;
-    document.getElementById('noWaterPeopleBox').style.display = 'none';
+    document.getElementById('severeWaterShortageBox').style.display = 'none';
+    document.getElementById('noWaterPeopleCard').style.display = 'none';
+    document.getElementById('noWaterPeopleRowsContainer').innerHTML = '';
     document.getElementById('tankDetailsBox').style.display = 'none';
     document.getElementById('noElectricityPeopleBox').style.display = 'none';
     document.getElementById('streetLightDetailsBox').style.display = 'none';
