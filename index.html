@@ -142,7 +142,7 @@
     </div>
   </div>
   <form id="surveyForm">
-    <!-- STEP 1 / SECTION 02 -->
+<!-- STEP 1 / SECTION 02 -->
     <div class="section-card wizard-step" data-step="1" style="display:none;">
       <div class="sec-header-2">
         <i class="bi bi-signpost-split-fill me-2"></i>02. මාර්ග, පොදු ප්‍රවාහනය, ඉදිකිරීම්, ජලය, වැව් හා විදුලිය (8–14)
@@ -254,16 +254,24 @@
           <label class="cb-card"><input type="checkbox" value="RO ජල පෙරහන් මධ්‍යස්ථාන"> <span>RO ජල පෙරහන් මධ්‍යස්ථාන</span></label>
           <label class="cb-card"><input type="checkbox" value="පොදු ළිං / නළ ළිං"> <span>පොදු ළිං / නළ ළිං</span></label>
           <label class="cb-card"><input type="checkbox" value="ස්වභාවික උල්පත් / වැව්"> <span>ස්වභාවික උල්පත් / වැව්</span></label>
+          <label class="cb-card">
+            <input type="checkbox" id="severeWaterShortageCb" value="උග්‍ර පානීය ජල හිඟයක් පවතී.">
+            <span>උග්‍ර පානීය ජල හිඟයක් පවතී.</span>
+          </label>
         </div>
 
-        <label class="form-label">11(ආ). පානීය ජලය නොමැති පවුල් සංඛ්‍යාව *</label>
-        <input type="number" class="form-control" id="noWaterFamilies" min="0" placeholder="පානීය ජලය නොමැති පවුල් ගණන (නැතිනම් 0 යොදන්න)" required>
-
-        <div id="noWaterPeopleBox" class="dynamic-box-amber" style="display:none;">
+        <div id="severeWaterShortageBox" class="dynamic-box-amber" style="display:none;">
           <label class="form-label mt-0 text-dark">
-            <i class="bi bi-droplet-half text-primary me-1"></i>පානීය ජලය නොමැති අයගේ නම් හා දුරකථන අංක (1. 2. 3. 4. 5. ලෙස):
+            <i class="bi bi-droplet-half text-primary me-1"></i>පානීය ජලය නොමැති පවුල් සංඛ්‍යාව *
           </label>
-          <textarea class="form-control" id="noWaterPeopleList" rows="4" placeholder="1. කේ. සුමනපාල - 0771234567&#10;2. ඒ. කමලාවතී - 0719876543&#10;3. ..."></textarea>
+          <input type="number" class="form-control" id="noWaterFamilies" min="0" placeholder="පානීය ජලය නොමැති පවුල් ගණන ඇතුළත් කරන්න">
+
+          <div id="noWaterPeopleCard" class="water-people-card mt-3" style="display:none;">
+            <div class="water-people-card-header">
+              <i class="bi bi-person-lines-fill me-2 text-primary"></i>පානීය ජලය නොමැති අයගේ නම, දුරකථන අංකය
+            </div>
+            <div id="noWaterPeopleRowsContainer"></div>
+          </div>
         </div>
 
         <!-- OLD Q11 -> NEW Q12 -->
@@ -324,6 +332,7 @@
         </select>
       </div>
     </div>
+    
     <!-- STEP 2 / SECTION 03 -->
     <div class="section-card wizard-step" data-step="2" style="display:none;">
       <div class="sec-header-3">
