@@ -305,7 +305,7 @@ textarea.form-control::placeholder {
 
 .water-person-row {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: 36px minmax(0, 1.3fr) minmax(0, 1fr) 36px;
   gap: 10px;
   align-items: center;
   background: #f8fafc;
@@ -330,6 +330,29 @@ textarea.form-control::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+remove-row-x-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #fca5a5;
+  background: #fef2f2;
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.remove-row-x-btn:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
 }
 
 /* Extra Q10 Entry Card */
@@ -488,9 +511,12 @@ textarea.form-control::placeholder {
   .cb-grid {
     grid-template-columns: 1fr;
   }
-  .water-person-row {
-    grid-template-columns: 1fr;
+.water-person-row {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
     gap: 8px;
+  }
+  .water-person-row .water-person-phone {
+    grid-column: 1 / -1;
   }
   .wizard-footer-nav {
     flex-direction: column;
