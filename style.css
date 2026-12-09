@@ -199,6 +199,48 @@ body {
   display: flex;
   align-items: center;
 }
+
+.sec-header-5 {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  align-items: center;
+}
+
+.vuln-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vuln-row-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.vuln-group-title {
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.vuln-fields {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
 .form-label {
   font-weight: 600;
   color: #1e293b;
@@ -538,5 +580,14 @@ remove-row-x-btn {
   .wizard-footer-nav .btn {
     width: 100%;
     margin-left: 0 !important;
+  }
+.vuln-fields {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sec-header-5 {
+    font-size: 0.95rem;
+    padding: 11px 14px;
   }
 }
