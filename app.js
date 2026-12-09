@@ -68,15 +68,39 @@ function bindEvents() {
 
   document.getElementById('addQ9EntryBtn').addEventListener('click', addExtraQ9Entry);
 
-  // Q11(a) Severe water shortage checkbox & family count dynamic rows
+  // Q11 -> Q12 & Q13 (Severe water shortage + dynamic rows)
   const severeWaterCb = document.getElementById('severeWaterShortageCb');
   if (severeWaterCb) {
     severeWaterCb.addEventListener('change', toggleSevereWaterShortage);
   }
-  document.getElementById('noWaterFamilies').addEventListener('input', renderNoWaterPeopleRows);
+  document.getElementById('q12NoWaterFamilies').addEventListener('input', () => {
+    renderPeopleRows({
+      countInputId: 'q12NoWaterFamilies',
+      cardId: 'q13NoWaterPeopleCard',
+      containerId: 'q13NoWaterPeopleRowsContainer',
+      nameClass: 'water-person-name',
+      phoneClass: 'water-person-phone',
+      phonePlaceholder: 'දුරකථන අංකය'
+    });
+  });
 
+  // Q14 -> Tanks
   document.getElementById('hasTanks').addEventListener('change', toggleTankDetails);
+
+  // Q15 -> Q16 & Q17 (No electricity + dynamic rows)
   document.getElementById('hasNoElectricity').addEventListener('change', toggleElectricityList);
+  document.getElementById('q16NoElectricityFamilies').addEventListener('input', () => {
+    renderPeopleRows({
+      countInputId: 'q16NoElectricityFamilies',
+      cardId: 'q17NoElectricityPeopleCard',
+      containerId: 'q17NoElectricityPeopleRowsContainer',
+      nameClass: 'elec-person-name',
+      phoneClass: 'elec-person-phone',
+      phonePlaceholder: 'දුරකථන අංකය'
+    });
+  });
+
+  // Q18 -> Street lights
   document.getElementById('streetLightNeed').addEventListener('change', toggleStreetLightDetails);
 
   // External Submit button triggers form submission cleanly
@@ -101,12 +125,10 @@ function setStep(stepIndex) {
     sec.style.display = (idx === stepIndex) ? 'block' : 'none';
   });
 
-  // Update compact tabs
   document.querySelectorAll('.compact-tab-btn').forEach((btn, idx) => {
     btn.classList.toggle('active', idx === stepIndex);
   });
 
-  // Update progress bar & step counter badge
   const percent = Math.round(((stepIndex + 1) / steps.length) * 100);
   const progressBar = document.getElementById('wizardProgressBar');
   const percentText = document.getElementById('progressPercentText');
@@ -116,7 +138,6 @@ function setStep(stepIndex) {
   if (percentText) percentText.innerText = `${percent}%`;
   if (badge) badge.innerText = `කොටස 0${stepIndex + 1} / 0${steps.length}`;
 
-  // Update external Previous / Next / Submit buttons
   const prevBtn = document.getElementById('prevStepBtn');
   const nextBtn = document.getElementById('nextStepBtn');
   const submitBtn = document.getElementById('externalSubmitBtn');
@@ -174,7 +195,6 @@ function saveProfileLocal() {
   return true;
 }
 
-// Keep #profileFields visible even after saving
 function showSavedBanner(p) {
   document.getElementById('profileFields').style.display = 'block';
   document.getElementById('profileDisplay').style.display = 'block';
@@ -198,7 +218,6 @@ function toggleTransportDistance() {
     (val === 'පොදු ප්‍රවාහනය නොමැත') ? 'block' : 'none';
 }
 
-// Dynamic Q10 (formerly Q9) inputs based on selected checkboxes
 function updateQ9DynamicFields() {
   const checkboxes = document.querySelectorAll('#structGroup input:checked');
   const q9Details = document.getElementById('q9Details');
@@ -228,12 +247,11 @@ function updateQ9DynamicFields() {
     div.className = 'mb-2';
     div.innerHTML = `
       <label class="form-label mt-1 text-dark">${structName} — ${labelText}</label>
-      <input type="text" class="form-control q9-dynamic-input" data-struct-name="${structName}" value="${savedVal}" placeholder="${placeholderText}">
+      <input type="text" class="form-control q9-dynamic-input" data-struct-name="${structName}" value="${escapeHtmlAttr(savedVal)}" placeholder="${placeholderText}">
     `;
     container.appendChild(div);
   });
 }
-// Add additional Q10 (formerly Q9) entry block
 function addExtraQ9Entry() {
   extraEntryCounter += 1;
   const extraContainer = document.getElementById('q9ExtraEntries');
@@ -345,7 +363,7 @@ function getAllQ9StructureTypes() {
   return Array.from(new Set([...checked, ...extraTypes])).join(', ');
 }
 
-// Q11(a) & (b) Severe water shortage box and dynamic Name + Phone rows
+// Q11 -> Q12 & Q13 (Severe water shortage)
 function toggleSevereWaterShortage() {
   const cb = document.getElementById('severeWaterShortageCb');
   const box = document.getElementById('severeWaterShortageBox');
@@ -354,42 +372,94 @@ function toggleSevereWaterShortage() {
   box.style.display = isChecked ? 'block' : 'none';
 
   if (!isChecked) {
-    document.getElementById('noWaterFamilies').value = '';
-    document.getElementById('noWaterPeopleCard').style.display = 'none';
-    document.getElementById('noWaterPeopleRowsContainer').innerHTML = '';
+    document.getElementById('q12NoWaterFamilies').value = '';
+    clearPeopleRows('q13NoWaterPeopleCard', 'q13NoWaterPeopleRowsContainer');
   } else {
-    renderNoWaterPeopleRows();
+    renderPeopleRows({
+      countInputId: 'q12NoWaterFamilies',
+      cardId: 'q13NoWaterPeopleCard',
+      containerId: 'q13NoWaterPeopleRowsContainer',
+      nameClass: 'water-person-name',
+      phoneClass: 'water-person-phone',
+      phonePlaceholder: 'දුරකථන අංකය'
+    });
   }
 }
 
-function renderNoWaterPeopleRows() {
-  const cb = document.getElementById('severeWaterShortageCb');
-  const card = document.getElementById('noWaterPeopleCard');
-  const container = document.getElementById('noWaterPeopleRowsContainer');
+// Q15 -> Q16 & Q17 (No electricity)
+function toggleElectricityList() {
+  const val = document.getElementById('hasNoElectricity').value;
+  const isNoElec = (val === 'විදුලිය නොමැති නිවාස ඇත');
+  document.getElementById('noElectricityPeopleBox').style.display = isNoElec ? 'block' : 'none';
 
-  if (!cb || !cb.checked) {
-    card.style.display = 'none';
-    container.innerHTML = '';
+  if (!isNoElec) {
+    document.getElementById('q16NoElectricityFamilies').value = '';
+    clearPeopleRows('q17NoElectricityPeopleCard', 'q17NoElectricityPeopleRowsContainer');
+  } else {
+    renderPeopleRows({
+      countInputId: 'q16NoElectricityFamilies',
+      cardId: 'q17NoElectricityPeopleCard',
+      containerId: 'q17NoElectricityPeopleRowsContainer',
+      nameClass: 'elec-person-name',
+      phoneClass: 'elec-person-phone',
+      phonePlaceholder: 'දුරකථන අංකය'
+    });
+  }
+}
+
+function clearPeopleRows(cardId, containerId) {
+  const card = document.getElementById(cardId);
+  const container = document.getElementById(containerId);
+  if (card) card.style.display = 'none';
+  if (container) container.innerHTML = '';
+}
+
+function reindexPeopleRows(config) {
+  const { countInputId, cardId, containerId, nameClass } = config;
+  const countInput = document.getElementById(countInputId);
+  const card = document.getElementById(cardId);
+  const container = document.getElementById(containerId);
+  const rows = container.querySelectorAll('.water-person-row');
+
+  if (rows.length === 0) {
+    if (countInput) countInput.value = '';
+    if (card) card.style.display = 'none';
     return;
   }
 
-  let count = parseInt(document.getElementById('noWaterFamilies').value, 10);
+  rows.forEach((row, idx) => {
+    const numBadge = row.querySelector('.water-row-num');
+    const nameInput = row.querySelector(`.${nameClass}`);
+    if (numBadge) numBadge.innerText = String(idx + 1);
+    if (nameInput) nameInput.placeholder = `${idx + 1}. නම ඇතුළත් කරන්න`;
+  });
+
+  if (countInput) countInput.value = String(rows.length);
+  if (card) card.style.display = 'block';
+}
+
+function renderPeopleRows(config) {
+  const { countInputId, cardId, containerId, nameClass, phoneClass, phonePlaceholder } = config;
+  const countInput = document.getElementById(countInputId);
+  const card = document.getElementById(cardId);
+  const container = document.getElementById(containerId);
+
+  let count = parseInt(countInput ? countInput.value : '', 10);
   if (isNaN(count) || count <= 0) {
-    card.style.display = 'none';
-    container.innerHTML = '';
+    clearPeopleRows(cardId, containerId);
     return;
   }
 
-  // Safety cap to prevent accidental browser freeze on huge numbers
   if (count > 200) {
     count = 200;
+    countInput.value = '200';
   }
 
   const existingRows = [];
   container.querySelectorAll('.water-person-row').forEach(row => {
     existingRows.push({
-      name: row.querySelector('.water-person-name')?.value || '',
-      phone: row.querySelector('.water-person-phone')?.value || ''
+      name: row.querySelector(`.${nameClass}`)?.value || '',
+      phone: row.querySelector(`.${phoneClass}`)?.value || ''
     });
   });
 
@@ -405,26 +475,30 @@ function renderNoWaterPeopleRows() {
     row.innerHTML = `
       <div class="water-row-num">${i + 1}</div>
       <div>
-        <input type="text" class="form-control water-person-name" value="${escapeHtmlAttr(savedName)}" placeholder="${i + 1}. නම ඇතුළත් කරන්න">
+        <input type="text" class="form-control ${nameClass}" value="${escapeHtmlAttr(savedName)}" placeholder="${i + 1}. නම ඇතුළත් කරන්න">
       </div>
       <div>
-        <input type="tel" class="form-control water-person-phone" value="${escapeHtmlAttr(savedPhone)}" placeholder="දුරකථන අංකය">
+        <input type="tel" class="form-control ${phoneClass}" value="${escapeHtmlAttr(savedPhone)}" placeholder="${escapeHtmlAttr(phonePlaceholder)}">
       </div>
+      <button type="button" class="remove-row-x-btn" title="මෙම row එක ඉවත් කරන්න" aria-label="ඉවත් කරන්න">×</button>
     `;
+
+    row.querySelector('.remove-row-x-btn').addEventListener('click', () => {
+      row.remove();
+      reindexPeopleRows(config);
+    });
+
     container.appendChild(row);
   }
 }
 
-function getNoWaterPeopleSummary() {
-  const cb = document.getElementById('severeWaterShortageCb');
-  if (!cb || !cb.checked) return '';
-
-  const rows = document.querySelectorAll('#noWaterPeopleRowsContainer .water-person-row');
+function getPeopleRowsSummary(containerId, nameClass, phoneClass) {
+  const rows = document.querySelectorAll(`#${containerId} .water-person-row`);
   const lines = [];
 
   rows.forEach((row, idx) => {
-    const name = row.querySelector('.water-person-name')?.value.trim() || '';
-    const phone = row.querySelector('.water-person-phone')?.value.trim() || '';
+    const name = row.querySelector(`.${nameClass}`)?.value.trim() || '';
+    const phone = row.querySelector(`.${phoneClass}`)?.value.trim() || '';
     if (name || phone) {
       const contactPart = phone ? ` - ${phone}` : '';
       lines.push(`${idx + 1}. ${name}${contactPart}`);
@@ -445,11 +519,6 @@ function escapeHtmlAttr(str) {
 function toggleTankDetails() {
   const val = document.getElementById('hasTanks').value;
   document.getElementById('tankDetailsBox').style.display = (val === 'තිබේ') ? 'block' : 'none';
-}
-
-function toggleElectricityList() {
-  const val = document.getElementById('hasNoElectricity').value;
-  document.getElementById('noElectricityPeopleBox').style.display = (val === 'විදුලිය නොමැති නිවාස ඇත') ? 'block' : 'none';
 }
 
 function toggleStreetLightDetails() {
@@ -546,38 +615,45 @@ function submitForm(e) {
 
   const payload = {
     applicationNo: predictedAppNo,
-    district: document.getElementById('district').value,
-    dsDivision: document.getElementById('dsDivision').value,
-    gnDivision: document.getElementById('gnDivision').value,
-    village: document.getElementById('village').value,
-    totalFamilies: document.getElementById('totalFamilies').value,
-    totalPopulation: document.getElementById('totalPopulation').value,
-    officerInfo: document.getElementById('officerInfo').value,
-    publicTransport: getSelectedPublicTransport(),
-    transportDistanceKm: document.getElementById('transportDistanceKm').value,
-    roadCondition: document.getElementById('roadCondition').value,
-    structureTypes: getAllQ9StructureTypes(),
-    structureMeasurements: getQ9MeasurementsSummary(),
-    roadName: document.getElementById('roadName').value,
-    roadFamilies: document.getElementById('roadFamilies').value,
-    estimatedCost: document.getElementById('estimatedCost').value,
-    waterSources: getCheckedValues('waterGroup'),
-    noWaterFamilies: document.getElementById('noWaterFamilies').value,
-    noWaterPeopleList: getNoWaterPeopleSummary(),
-    hasTanks: document.getElementById('hasTanks').value,
-    irrigationNeeds: document.getElementById('irrigationNeeds').value,
-    hasNoElectricity: document.getElementById('hasNoElectricity').value,
-    noElectricityPeopleList: document.getElementById('noElectricityPeopleList').value,
-    streetLightNeed: getStreetLightSummary(),
-    signalStatus: document.getElementById('signalStatus').value,
-    existingFacilities: getCheckedValues('facilityGroup'),
-    missingFacilities: document.getElementById('missingFacilities').value,
-    disasters: getCheckedValues('disasterGroup'),
-    priorities: document.getElementById('priorities').value,
-    notes: document.getElementById('notes').value,
-    dangerousPlaces: document.getElementById('dangerousPlaces').value,
-    govUncultivatedLand: document.getElementById('govUncultivatedLand').value,
-    privateUncultivatedLand: document.getElementById('privateUncultivatedLand').value
+
+    // 01. මූලික තොරතුරු (1–7)
+    q1District: document.getElementById('district').value,
+    q2DsDivision: document.getElementById('dsDivision').value,
+    q3GnDivision: document.getElementById('gnDivision').value,
+    q4Village: document.getElementById('village').value,
+    q5TotalFamilies: document.getElementById('totalFamilies').value,
+    q6TotalPopulation: document.getElementById('totalPopulation').value,
+    q7OfficerInfo: document.getElementById('officerInfo').value,
+
+    // 02. මාර්ග, ප්‍රවාහනය, ඉදිකිරීම්, ජලය, වැව් හා විදුලිය (8–19)
+    q8PublicTransport: getSelectedPublicTransport(),
+    q8TransportDistanceKm: document.getElementById('transportDistanceKm').value,
+    q9RoadCondition: document.getElementById('roadCondition').value,
+    q10StructureTypes: getAllQ9StructureTypes(),
+    q10StructureMeasurements: getQ9MeasurementsSummary(),
+    q10RoadName: document.getElementById('roadName').value,
+    q10RoadFamilies: document.getElementById('roadFamilies').value,
+    q10EstimatedCost: document.getElementById('estimatedCost').value,
+    q11WaterSources: getCheckedValues('waterGroup'),
+    q12NoWaterFamilies: document.getElementById('q12NoWaterFamilies').value,
+    q13NoWaterPeopleList: getPeopleRowsSummary('q13NoWaterPeopleRowsContainer', 'water-person-name', 'water-person-phone'),
+    q14HasTanks: document.getElementById('hasTanks').value,
+    q14IrrigationNeeds: document.getElementById('irrigationNeeds').value,
+    q15HasNoElectricity: document.getElementById('hasNoElectricity').value,
+    q16NoElectricityFamilies: document.getElementById('q16NoElectricityFamilies').value,
+    q17NoElectricityPeopleList: getPeopleRowsSummary('q17NoElectricityPeopleRowsContainer', 'elec-person-name', 'elec-person-phone'),
+    q18StreetLightNeed: getStreetLightSummary(),
+    q19SignalStatus: document.getElementById('signalStatus').value,
+
+    // 03. පොදු පහසුකම්, ආපදා, ඉඩම් හා ප්‍රමුඛතා (20–26)
+    q20ExistingFacilities: getCheckedValues('facilityGroup'),
+    q21MissingFacilities: document.getElementById('missingFacilities').value,
+    q22Disasters: getCheckedValues('disasterGroup'),
+    q23DangerousPlaces: document.getElementById('dangerousPlaces').value,
+    q24GovUncultivatedLand: document.getElementById('govUncultivatedLand').value,
+    q25PrivateUncultivatedLand: document.getElementById('privateUncultivatedLand').value,
+    q26Priorities: document.getElementById('priorities').value,
+    q26Notes: document.getElementById('notes').value
   };
 
   fetch(WEB_APP_EXEC_URL, {
@@ -594,10 +670,10 @@ function submitForm(e) {
     document.getElementById('q9ExtraEntries').innerHTML = '';
     extraEntryCounter = 0;
     document.getElementById('severeWaterShortageBox').style.display = 'none';
-    document.getElementById('noWaterPeopleCard').style.display = 'none';
-    document.getElementById('noWaterPeopleRowsContainer').innerHTML = '';
+    clearPeopleRows('q13NoWaterPeopleCard', 'q13NoWaterPeopleRowsContainer');
     document.getElementById('tankDetailsBox').style.display = 'none';
     document.getElementById('noElectricityPeopleBox').style.display = 'none';
+    clearPeopleRows('q17NoElectricityPeopleCard', 'q17NoElectricityPeopleRowsContainer');
     document.getElementById('streetLightDetailsBox').style.display = 'none';
 
     btn.disabled = false;
