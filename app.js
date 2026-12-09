@@ -38,14 +38,14 @@ function bindEvents() {
   document.getElementById('saveProfileBtn').addEventListener('click', saveProfileLocal);
   document.getElementById('editProfileBtn').addEventListener('click', editProfile);
 
-  // External Previous / Next buttons & Compact Tabs
+  // External Previous / Next buttons & Compact Tabs (Steps 0 - 5)
   document.getElementById('prevStepBtn').addEventListener('click', () => {
     if (currentStep > 0) setStep(currentStep - 1);
   });
 
   document.getElementById('nextStepBtn').addEventListener('click', () => {
     if (currentStep === 0 && !validateStep0()) return;
-    if (currentStep < 2) setStep(currentStep + 1);
+    if (currentStep < 5) setStep(currentStep + 1);
   });
 
   document.querySelectorAll('.compact-tab-btn').forEach(btn => {
@@ -136,7 +136,7 @@ function setStep(stepIndex) {
 
   if (progressBar) progressBar.style.width = `${percent}%`;
   if (percentText) percentText.innerText = `${percent}%`;
-  if (badge) badge.innerText = `කොටස 0${stepIndex + 1} / 0${steps.length}`;
+  if (badge) badge.innerText = `කොටස ${String(stepIndex + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}`;
 
   const prevBtn = document.getElementById('prevStepBtn');
   const nextBtn = document.getElementById('nextStepBtn');
@@ -163,7 +163,6 @@ function validateStep0() {
   }
   return true;
 }
-
 function showCustomAlert(message, type = 'success') {
   const icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
   const bgClass = type === 'success' ? 'alert-success border-success' : 'alert-danger border-danger';
@@ -252,6 +251,7 @@ function updateQ9DynamicFields() {
     container.appendChild(div);
   });
 }
+
 function addExtraQ9Entry() {
   extraEntryCounter += 1;
   const extraContainer = document.getElementById('q9ExtraEntries');
@@ -363,7 +363,6 @@ function getAllQ9StructureTypes() {
   return Array.from(new Set([...checked, ...extraTypes])).join(', ');
 }
 
-// Q11 -> Q12 & Q13 (Severe water shortage)
 function toggleSevereWaterShortage() {
   const cb = document.getElementById('severeWaterShortageCb');
   const box = document.getElementById('severeWaterShortageBox');
@@ -386,7 +385,6 @@ function toggleSevereWaterShortage() {
   }
 }
 
-// Q15 -> Q16 & Q17 (No electricity)
 function toggleElectricityList() {
   const val = document.getElementById('hasNoElectricity').value;
   const isNoElec = (val === 'විදුලිය නොමැති නිවාස ඇත');
@@ -536,10 +534,10 @@ function getStreetLightSummary() {
   const fresh = document.getElementById('newStreetLights').value.trim() || '0';
   return `අවශ්‍යයි (දැනට ඇති: ${existing}, අලුත්වැඩියා කළ යුතු: ${repair}, අලුතින් සවිකළ යුතු: ${fresh})`;
 }
+
 function getCheckedValues(groupId) {
   return Array.from(document.querySelectorAll(`#${groupId} input:checked`)).map(cb => cb.value).join(', ');
 }
-
 function formatLastApplicationNumber(baseCount) {
   if (typeof baseCount === 'number' && !isNaN(baseCount) && baseCount > 0) {
     const lastNum = String(baseCount).padStart(3, '0');
@@ -599,6 +597,46 @@ function showSuccessPopup(appNumber) {
   modal.show();
 }
 
+// Q27: කණ්ඩායම් 5 වෙන වෙනම keys විදියට ලබාගැනීම
+function getQ27SeparateData() {
+  const rows = document.querySelectorAll('#vulnerableGroupsList .vuln-row-card');
+  const data = {};
+
+  rows.forEach((row, idx) => {
+    const num = idx + 1;
+    const count = row.querySelector('.vuln-count')?.value.trim() || '';
+    const support = row.querySelector('.vuln-support')?.value.trim() || '';
+    data[`q27Group${num}Count`] = count;
+    data[`q27Group${num}Support`] = support;
+  });
+
+  return data;
+}
+
+// Q30: ප්‍රමුඛතා 5 වෙන වෙනම keys + summary ලබාගැනීම
+function getQ30PrioritiesData() {
+  const rows = document.querySelectorAll('#priorityList .priority-row-card');
+  const data = {};
+  const summaryParts = [];
+
+  rows.forEach((row, idx) => {
+    const num = idx + 1;
+    const need = row.querySelector('.prio-need')?.value.trim() || '';
+    const families = row.querySelector('.prio-fam')?.value.trim() || '';
+    data[`q30Priority${num}Need`] = need;
+    data[`q30Priority${num}Families`] = families;
+
+    if (need || families) {
+      summaryParts.push(
+        `0${num}. ${need || '-'}${families ? ` (පවුල්: ${families})` : ''}`
+      );
+    }
+  });
+
+  data.q30PrioritiesSummary = summaryParts.join(' | ');
+  return data;
+}
+
 function submitForm(e) {
   e.preventDefault();
   if (!saveProfileLocal()) {
@@ -612,11 +650,13 @@ function submitForm(e) {
   btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>යොමු කරමින් පවතී...';
 
   const predictedAppNo = formatApplicationNumber(currentRecordCount);
+  const q27Data = getQ27SeparateData();
+  const q30Data = getQ30PrioritiesData();
 
   const payload = {
     applicationNo: predictedAppNo,
 
-    // 01. මූලික තොරතුරු (1–7)
+    // 01. ගමේ මූලික පරිපාලන හා ජන සංඛ්‍යා තොරතුරු (1–7)
     q1District: document.getElementById('district').value,
     q2DsDivision: document.getElementById('dsDivision').value,
     q3GnDivision: document.getElementById('gnDivision').value,
@@ -625,7 +665,7 @@ function submitForm(e) {
     q6TotalPopulation: document.getElementById('totalPopulation').value,
     q7OfficerInfo: document.getElementById('officerInfo').value,
 
-    // 02. මාර්ග, ප්‍රවාහනය, ඉදිකිරීම්, ජලය, වැව් හා විදුලිය (8–19)
+    // 02. මාර්ග, පොදු ප්‍රවාහනය, ඉදිකිරීම්, ජලය, වැව් හා විදුලිය (8–22)
     q8PublicTransport: getSelectedPublicTransport(),
     q8TransportDistanceKm: document.getElementById('transportDistanceKm').value,
     q9RoadCondition: document.getElementById('roadCondition').value,
@@ -643,17 +683,28 @@ function submitForm(e) {
     q16NoElectricityFamilies: document.getElementById('q16NoElectricityFamilies').value,
     q17NoElectricityPeopleList: getPeopleRowsSummary('q17NoElectricityPeopleRowsContainer', 'elec-person-name', 'elec-person-phone'),
     q18StreetLightNeed: getStreetLightSummary(),
-    q19SignalStatus: document.getElementById('signalStatus').value,
+    q19ExistingStreetLights: document.getElementById('existingStreetLights').value,
+    q20RepairStreetLights: document.getElementById('repairStreetLights').value,
+    q21NewStreetLights: document.getElementById('newStreetLights').value,
+    q22SignalStatus: document.getElementById('signalStatus').value,
 
-    // 03. පොදු පහසුකම්, ආපදා, ඉඩම් හා ප්‍රමුඛතා (20–26)
-    q20ExistingFacilities: getCheckedValues('facilityGroup'),
-    q21MissingFacilities: document.getElementById('missingFacilities').value,
-    q22Disasters: getCheckedValues('disasterGroup'),
-    q23DangerousPlaces: document.getElementById('dangerousPlaces').value,
-    q24GovUncultivatedLand: document.getElementById('govUncultivatedLand').value,
-    q25PrivateUncultivatedLand: document.getElementById('privateUncultivatedLand').value,
-    q26Priorities: document.getElementById('priorities').value,
-    q26Notes: document.getElementById('notes').value
+    // 03. ගම තුළ පිහිටි පොදු ආයතන හා සේවා මධ්‍යස්ථාන (23–24)
+    q23ExistingFacilities: getCheckedValues('facilityGroup'),
+    q24MissingFacilities: document.getElementById('missingFacilities').value,
+
+    // 04. ජීවනෝපාය, ආර්ථික තත්ත්වය හා කෘෂිකාර්මික අවශ්‍යතා (25–26)
+    q25Livelihoods: getCheckedValues('livelihoodGroup'),
+    q26AgriNeeds: getCheckedValues('agriNeedsGroup'),
+    q26LivelihoodProposals: document.getElementById('livelihoodProposals').value,
+
+    // 05. සෞඛ්‍ය, පෝෂණය, අධ්‍යාපනය හා සමාජ සුභසාධන දත්ත (27 — කණ්ඩායම් 5 වෙන වෙනම)
+    ...q27Data,
+
+    // 06. පාරිසරික තත්ත්වය, ආපදා අවදානම් සහ ප්‍රමුඛතා සංවර්ධන අවශ්‍යතා (28–31)
+    q28Disasters: getCheckedValues('disasterGroup'),
+    q29Organizations: getCheckedValues('orgGroup'),
+    ...q30Data,
+    q31SpecialNotes: document.getElementById('specialNotes').value
   };
 
   fetch(WEB_APP_EXEC_URL, {
